@@ -1,6 +1,11 @@
 import { defaultMetadata } from "@/components/metadata";
 import { Metadata } from "next";
 import CareersClient from "./Careers";
+import {
+  baseJsonLd,
+  JsonLdData,
+  JsonLdInjector,
+} from "@/components/seo/json-ld-injector";
 
 export const metadata: Metadata = {
   title: `Careers | ${defaultMetadata.baseTitle}`,
@@ -15,8 +20,20 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLdData: JsonLdData = {
+  ...baseJsonLd,
+  name: "Careers",
+  url: `${defaultMetadata.baseUrl}/careers`,
+  description: `Careers at ${defaultMetadata.title}`,
+};
+
 const Careers = () => {
-  return <CareersClient />;
+  return (
+    <>
+      <JsonLdInjector data={jsonLdData} />
+      <CareersClient />
+    </>
+  );
 };
 
 export default Careers;

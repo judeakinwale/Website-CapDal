@@ -1,6 +1,11 @@
 import { Metadata } from "next";
 import { defaultMetadata } from "@/components/metadata";
 import ProjectsClient from "./Projects";
+import {
+  baseJsonLd,
+  JsonLdData,
+  JsonLdInjector,
+} from "@/components/seo/json-ld-injector";
 
 export const metadata: Metadata = {
   title: `Projects | ${defaultMetadata.baseTitle}`,
@@ -15,8 +20,20 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLdData: JsonLdData = {
+  ...baseJsonLd,
+  name: "Projects",
+  url: `${defaultMetadata.baseUrl}/projects`,
+  description: `All Projects built and / or managed by ${defaultMetadata.title}`,
+};
+
 const Projects = () => {
-  return <ProjectsClient />;
+  return (
+    <>
+      <JsonLdInjector data={jsonLdData} />
+      <ProjectsClient />
+    </>
+  );
 };
 
 export default Projects;

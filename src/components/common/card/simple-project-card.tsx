@@ -29,7 +29,7 @@ const SimpleProjectCard: React.FC<SimpleProjectCardProps> = ({
     >
       <div className="relative aspect-3/4 overflow-hidden">
         <img
-          className="w-full h-full object-cover greyscale-0 lg:grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+          className="w-full h-full object-cover grayscale-0 lg:grayscale-0transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
           src={image}
         />
         {/* hover info */}

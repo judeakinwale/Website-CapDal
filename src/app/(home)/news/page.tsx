@@ -1,6 +1,11 @@
 import { Metadata } from "next";
 import { defaultMetadata } from "@/components/metadata";
 import NewsClient from "./News";
+import {
+  baseJsonLd,
+  JsonLdData,
+  JsonLdInjector,
+} from "@/components/seo/json-ld-injector";
 
 export const metadata: Metadata = {
   title: `News | ${defaultMetadata.baseTitle}`,
@@ -15,8 +20,21 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLdData: JsonLdData = {
+  ...baseJsonLd,
+  "@type": "News",
+  name: "All News",
+  url: `${defaultMetadata.baseUrl}/news`,
+  description: `Latest News and Updates from ${defaultMetadata.title}`,
+};
+
 const News = () => {
-  return <NewsClient />;
+  return (
+    <>
+      <JsonLdInjector data={jsonLdData} />
+      <NewsClient />
+    </>
+  );
 };
 
 export default News;

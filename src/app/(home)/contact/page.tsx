@@ -1,6 +1,11 @@
 import { Metadata } from "next";
 import { defaultMetadata } from "@/components/metadata";
 import ContactClient from "./Contact";
+import {
+  baseJsonLd,
+  JsonLdData,
+  JsonLdInjector,
+} from "@/components/seo/json-ld-injector";
 
 export const metadata: Metadata = {
   title: `Contact | ${defaultMetadata.baseTitle}`,
@@ -15,8 +20,20 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLdData: JsonLdData = {
+  ...baseJsonLd,
+  name: "Contact",
+  url: `${defaultMetadata.baseUrl}/contact`,
+  description: `Contact ${defaultMetadata.title}`,
+};
+
 const Contact = () => {
-  return <ContactClient />;
+  return (
+    <>
+      <JsonLdInjector data={jsonLdData} />
+      <ContactClient />
+    </>
+  );
 };
 
 export default Contact;

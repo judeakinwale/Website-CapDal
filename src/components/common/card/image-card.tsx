@@ -37,7 +37,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
       <img
         src={image}
         alt={imgAlt}
-        className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale dark:brightness-40"
+        className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale-0dark:brightness-40"
       />
       <CardHeader>
         <CardAction>{validTag}</CardAction>

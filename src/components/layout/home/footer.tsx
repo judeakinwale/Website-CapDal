@@ -2,6 +2,7 @@
 import { LOGO_URL } from "@/constants/assets";
 import { useGetItems } from "@/lib/reactQuery/api";
 import {
+  defaultCertificates,
   defaultContactInfo,
   defaultFooterNavLinks,
   defaultNavLinks,
@@ -11,6 +12,7 @@ import {
 } from "@/sample-data";
 import { ContactInfo, ContactInfoType } from "@/types/contact";
 import { DefaultItem, DefaultLinkItem } from "@/types/default";
+import { Certificate } from "@/types/certificate";
 import { NavLink } from "@/types/links";
 import { useIsFetching } from "@tanstack/react-query";
 import { ArrowRight, Briefcase, Earth, WholeWord } from "lucide-react";
@@ -69,6 +71,8 @@ const Footer = () => {
     useGetItems<DefaultLinkItem>("/social");
   const { data: contactInfo = defaultContactInfo } =
     useGetItems<ContactInfo>("/contact");
+  const { data: certificates = defaultCertificates } =
+    useGetItems<Certificate>("/certificate");
 
   const groupedContactInfo = contactInfo.reduce(
     (prev: Record<ContactInfoType, ContactInfo[]>, curr: ContactInfo) => {
@@ -93,11 +97,11 @@ const Footer = () => {
       <footer className="w-full flex flex-col items-center gap-12 bg-black py-16 text-white/70 border-t border-white/20 ">
         {/* <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-gutter bg-blue-500"> */}
         <div className="container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8 px-4">
-          {/*  */}
+          {/* main */}
           <div className="w-full sm:col-span-2 flex flex-col gap-6">
             <Link className="" href="/">
               <Image
-                alt={fs?.images?.[0]?.description || "Cappa & D'Alberto"}
+                alt={fs?.images?.[0]?.description || "Cappa and D'Alberto"}
                 className="h-10 w-52 object-contain"
                 width={203}
                 height={40}
@@ -118,8 +122,36 @@ const Footer = () => {
                 </Link>
               ))}
             </div>
+
+            {/* certificates */}
+            <div
+              id="certificates"
+              className="w-fit flex bg-secondary-alt px-4 py-4 text-black/80 rounded"
+            >
+              {/* <div className="container flex flex-col items-center gap-12 px-4"> */}
+              {/* <div className="flex flex-col gap-4 items-center">
+                  <h5 className="text-black/50 text-xl font-semibold uppercase tracking-widest">
+                    {acs?.title}
+                  </h5>
+                </div> */}
+              <div className="flex flex-row flex-wrap gap-8 justify-center items-center">
+                {certificates?.map((c) => (
+                  <img
+                    key={c.title + c.value}
+                    alt={c.title}
+                    className="h-16 md:h-20 w-auto object-contain"
+                    src={c.value}
+                  />
+                ))}
+              </div>
+              {/* </div> */}
+            </div>
+            {/* certificates */}
           </div>
-          {/*  */}
+          {/* main */}
+
+          {/* footer links */}
+          {/* solutions */}
           <div className="flex flex-col gap-4">
             <FooterSectionHeader title="Solutions" />
             <ul className="flex flex-col gap-2">
@@ -132,7 +164,9 @@ const Footer = () => {
               ))}
             </ul>
           </div>
-          {/*  */}
+          {/* solutions */}
+
+          {/* company */}
           <div className="flex flex-col gap-4">
             <FooterSectionHeader title="Company" />
             <ul className="flex flex-col gap-2">
@@ -145,7 +179,9 @@ const Footer = () => {
               ))}
             </ul>
           </div>
-          {/*  */}
+          {/* company */}
+
+          {/* contact */}
           <div className="flex flex-col gap-4">
             <FooterSectionHeader title="Contact" />
             <ul className="flex flex-col gap-2">
@@ -184,7 +220,10 @@ const Footer = () => {
               </li>
             </ul>
           </div>
-          {/*  */}
+          {/* contact */}
+          {/* footer links */}
+
+          {/* newsletter */}
           <div className="flex flex-col gap-4">
             <FooterSectionHeader title="Newsletter" />
             <p className="text-sm">{fnls.content}</p>
@@ -192,13 +231,16 @@ const Footer = () => {
             <NewsletterForm variant="footer" />
           </div>
         </div>
-        {/*  */}
+        {/* newsletter */}
+
+        {/* copyright */}
         <div className="w-full flex justify-center p-4 border-t border-white/10 text-center">
           <p className="container text-xs text-white/50">
-            &copy; {new Date().getFullYear()} Cappa &amp; D'Alberto Ltd. All
+            &copy; {new Date().getFullYear()} Cappa and D'Alberto Ltd. All
             Rights Reserved. Built for Nigeria's Future
           </p>
         </div>
+        {/* copyright */}
       </footer>
     </div>
   );

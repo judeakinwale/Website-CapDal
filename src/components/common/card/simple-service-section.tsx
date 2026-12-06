@@ -14,6 +14,7 @@ export enum SSVariant {
 export enum SSBulletPointVariant {
   LIST = "list",
   ICON_LIST = "icon-list",
+  CARD_GRID = "card-grid",
   CARD_LIST = "card-list",
   CARD_LIST_SECONDARY = "card-list-secondary",
   ROW = "row",
@@ -46,8 +47,18 @@ export const geServiceVariantByIndex = (index: number) => {
       return variant;
     }
 
-    case index % 4 === 0: {
+    case index % 5 === 0: {
       variant.bulletpoint = SSBulletPointVariant.CARD_LIST_SECONDARY;
+      console.log({
+        index,
+        check: [index % 5 === 0, "index % 5 === 0"],
+        variant,
+      });
+      return variant;
+    }
+
+    case index % 4 === 0: {
+      variant.bulletpoint = SSBulletPointVariant.CARD_GRID;
       console.log({
         index,
         check: [index % 4 === 0, "index % 4 === 0"],
@@ -102,7 +113,7 @@ export const ServiceBulletPoints: React.FC<ServiceBulletPointsProps> = ({
   //         check_circle
   //       </span>
   //       <span className="body-font text-body-md">
-  //         Advanced Paving &amp; Highway Construction
+  //         Advanced Paving & Highway Construction
   //       </span>
   //     </li>
   //     <li className="flex items-center gap-3 text-on-background">
@@ -124,7 +135,7 @@ export const ServiceBulletPoints: React.FC<ServiceBulletPointsProps> = ({
   //         check_circle
   //       </span>
   //       <span className="body-font text-body-md">
-  //         Urban Drainage &amp; Sewage Management
+  //         Urban Drainage & Sewage Management
   //       </span>
   //     </li>
   //   </ul>
@@ -191,7 +202,7 @@ export const ServiceBulletPoints: React.FC<ServiceBulletPointsProps> = ({
   //         MECHANICAL
   //       </span>
   //       <span className="body-font text-body-md">
-  //         HVAC &amp; Plumbing Maintenance
+  //         HVAC & Plumbing Maintenance
   //       </span>
   //     </div>
   //     <div className="flex justify-between border-b border-white/10 pb-2">
@@ -199,7 +210,7 @@ export const ServiceBulletPoints: React.FC<ServiceBulletPointsProps> = ({
   //         ELECTRICAL
   //       </span>
   //       <span className="body-font text-body-md">
-  //         Power Systems &amp; Grid Optimization
+  //         Power Systems & Grid Optimization
   //       </span>
   //     </div>
   //     <div className="flex justify-between border-b border-white/10 pb-2">
@@ -207,7 +218,7 @@ export const ServiceBulletPoints: React.FC<ServiceBulletPointsProps> = ({
   //         SECURITY
   //       </span>
   //       <span className="body-font text-body-md">
-  //         Integrated Surveillance &amp; Access Control
+  //         Integrated Surveillance & Access Control
   //       </span>
   //     </div>
   //   </div>
@@ -242,13 +253,18 @@ export const ServiceBulletPoints: React.FC<ServiceBulletPointsProps> = ({
 
   const isList = variant === SSBulletPointVariant.LIST;
   const isIconList = variant === SSBulletPointVariant.ICON_LIST;
+  const isCardGrid = variant === SSBulletPointVariant.CARD_GRID;
   const isCardList = variant === SSBulletPointVariant.CARD_LIST; // default
   const isCardListS = variant === SSBulletPointVariant.CARD_LIST_SECONDARY;
   const isRow = variant === SSBulletPointVariant.ROW;
 
   return (
     <div
-      className={cn("flex flex-col gap-4", isRow && "flex-row items-center")}
+      className={cn(
+        "flex flex-col gap-4",
+        isRow && "flex-row items-center",
+        isCardGrid && "grid grid-cols-2 gap-4",
+      )}
     >
       {bulletpoints?.map((p) => {
         return (
@@ -258,13 +274,17 @@ export const ServiceBulletPoints: React.FC<ServiceBulletPointsProps> = ({
                 "group flex items-center gap-4",
                 isRow && "border-s-4 border-primary px-4",
                 isCardListS && "bg-secondary p-4",
+                isCardGrid && "bg-secondary p-2",
               )}
             >
               {!!p.icon && (
                 <span className={cn("p-2")}>
                   <Icon
                     name={p.icon || "MdInfo"}
-                    className="text-4xl text-primary"
+                    className={cn(
+                      "text-4xl text-primary",
+                      isCardGrid && "text-2xl",
+                    )}
                   />
                 </span>
               )}
@@ -278,6 +298,7 @@ export const ServiceBulletPoints: React.FC<ServiceBulletPointsProps> = ({
                   className={cn(
                     "text-xl text-black font-semibold",
                     isList && "text-white/80 font-light",
+                    isCardGrid && "text-md text-secondary-alt font-semibold",
                   )}
                 >
                   {p.title}
@@ -299,7 +320,7 @@ export const ServiceBulletPoints: React.FC<ServiceBulletPointsProps> = ({
               className={cn(
                 "flex last:hidden w-full h-px bg-black/5",
                 isRow && "h-8 w-px",
-                (isIconList || isCardListS) && "hidden",
+                (isIconList || isCardListS || isCardGrid) && "hidden",
               )}
             ></div>
           </React.Fragment>
@@ -315,6 +336,7 @@ interface SimpleServiceSectionProps extends Partial<Service> {
   colorVariant?: SSColorVariant;
   bulletPointVariant?: SSBulletPointVariant;
   splitTitle?: boolean;
+  showBlurb?: boolean;
 }
 
 const SimpleServiceSection: React.FC<SimpleServiceSectionProps> = ({
@@ -330,6 +352,7 @@ const SimpleServiceSection: React.FC<SimpleServiceSectionProps> = ({
   colorVariant = SSColorVariant.WHITE,
   bulletPointVariant = SSBulletPointVariant.ICON_LIST,
   splitTitle = false,
+  showBlurb = false,
 }) => {
   const mainImage = images?.[0];
 
@@ -343,14 +366,32 @@ const SimpleServiceSection: React.FC<SimpleServiceSectionProps> = ({
     <div className="group relative flex justify-center order-2 lg:order-0">
       <img
         alt={mainImage?.description || title}
-        className="w-full max-w-6xl aspect-5/5 object-cover shadow-xl group-hover:scale-105 transition-all duration-500"
+        className="w-full max-w-6xl aspect-5/6 object-cover shadow-xl group-hover:scale-105 transition-all duration-500"
         src={mainImage?.url}
       />
     </div>
   );
 
+  const splitTextToParagraphs = (text: string) => {
+    const paragraphs = text.split("\n");
+    return paragraphs.map((p) => p.trim());
+  };
+  const renderParagraph = (content: string, key: string) => {
+    return (
+      <p
+        key={key}
+        className={cn(
+          "text-black leading-relaxed",
+          isBgPrimary && "text-white",
+        )}
+      >
+        {content}
+      </p>
+    );
+  };
+
   const renderedDetails = (
-    <div className="max-w-xl flex flex-col gap-8 mx-auto py-8 px-4 lg:p-8">
+    <div className="max-w-2xl flex flex-col gap-8 mx-auto py-8 px-4 lg:p-8">
       <div
         className={cn(
           "flex flex-col gap-4 text-primary",
@@ -369,15 +410,27 @@ const SimpleServiceSection: React.FC<SimpleServiceSectionProps> = ({
         </h3>
       </div>
       <div className="flex flex-col gap-4">
-        <p
+        {/* <p
           className={cn(
             "text-black leading-relaxed",
             isBgPrimary && "text-white",
           )}
         >
           {content || description}
-        </p>
-        <p className="px-4 text-sm italic border-l-4 border-primary">{blurb}</p>
+        </p> */}
+        {splitTextToParagraphs(content || description || "").map((p, i) =>
+          renderParagraph(p, p + i),
+        )}
+        {showBlurb && blurb && (
+          <p
+            className={cn(
+              "px-4 text-sm italic border-l-4 border-primary",
+              isBgPrimary && "text-secondary border-secondary",
+            )}
+          >
+            {blurb}
+          </p>
+        )}
       </div>
 
       {!!bulletPoints?.length && (
@@ -394,7 +447,8 @@ const SimpleServiceSection: React.FC<SimpleServiceSectionProps> = ({
               key={l.title + l.url}
               className={cn(
                 "flex items-center gap-2 p-1 text-base text-primary font-semibold uppercase border-b-2 border-primary hover:gap-4 transition-all duration-300",
-                (isBgPrimary || isBgSecondary) && "text-white border-white",
+                isBgPrimary && "text-white border-white",
+                isBgSecondary && "text-primary border-primary",
               )}
               href={l.url}
             >
@@ -426,6 +480,7 @@ const SimpleServiceSection: React.FC<SimpleServiceSectionProps> = ({
 
   return (
     <div
+      id={title}
       className={cn(
         "w-full grid grid-cols-1 lg:grid-cols-2 items-center gap-12",
         isBgPrimary && "bg-primary",

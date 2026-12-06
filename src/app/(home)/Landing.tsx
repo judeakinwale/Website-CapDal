@@ -118,12 +118,12 @@ const LandingClient = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <img
                     alt={wwas?.images?.[0]?.description}
-                    className="w-full h-100 object-cover shadow-xl lg:grayscale hover:grayscale-0 transition-all duration-700"
+                    className="w-full h-100 object-cover shadow-xl lg:grayscale-0hover:grayscale-0 transition-all duration-700"
                     src={wwas?.images?.[0]?.url}
                   />
                   <img
                     alt={wwas?.images?.[1]?.description}
-                    className="hidden sm:flex w-full h-100 object-cover mt-12 shadow-xl lg:grayscale hover:grayscale-0 transition-all duration-700"
+                    className="hidden sm:flex w-full h-100 object-cover mt-12 shadow-xl lg:grayscale-0hover:grayscale-0 transition-all duration-700"
                     src={wwas?.images?.[1]?.url}
                   />
                 </div>
@@ -175,9 +175,9 @@ const LandingClient = () => {
                     key={n.title}
                     title={n.title}
                     images={n.images}
-                    description={n.description}
-                    content={n.content}
-                    // link={`/services/${n.id}`}
+                    description={n.blurb}
+                    content={n.description}
+                    link={`/services/#${n.title}`}
                   />
                 ))}
               </div>
