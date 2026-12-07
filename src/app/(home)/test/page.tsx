@@ -27,6 +27,7 @@ export const metadata: Metadata = {
   },
 };
 
+//
 const jsonLdData: JsonLdData = {
   ...baseJsonLd,
   name: "Test Page",
