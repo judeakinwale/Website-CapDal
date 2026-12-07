@@ -1,3 +1,4 @@
+import ScrollToTop from "../scroll-to-top";
 import Footer from "./footer";
 import Header from "./header";
 
@@ -11,6 +12,7 @@ const HomeLayout: React.FC<HomeLayoutProps> = ({ children }) => {
       <Header />
       {children}
       <Footer />
+      <ScrollToTop />
     </div>
   );
 };

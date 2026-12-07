@@ -145,7 +145,7 @@ const ProjectsClient = () => {
                   <SimpleProjectCard
                     key={d.title}
                     title={d.title}
-                    image={d.image}
+                    images={d.images}
                     description={d.description}
                     category={d.category}
                     location={d.location}

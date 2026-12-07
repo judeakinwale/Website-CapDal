@@ -12,6 +12,8 @@ import { Stat, StatSection } from "@/types/stat";
 import { Timeline } from "@/types/timeline";
 import { Role, RoleDivision, RoleType } from "@/types/role";
 import { LOGO_URL } from "@/constants/assets";
+import { currentWebsiteProjects } from "./projects";
+import { Collaborator } from "@/types/collaborator";
 
 export const defaultNavLinks: NavLink[] = [
   { title: "Home", href: "/", order: 1 },
@@ -52,6 +54,7 @@ export const defaultFooterNavLinks: NavLink[] = [
   { title: "Projects", href: "/projects", order: 1 },
   { title: "Careers", href: "/careers", order: 1 },
   { title: "News/Media", href: "/news", order: 1 },
+  { title: "Collaborators", href: "/collaborators", order: 1 },
   { title: "Contact Us", href: "/contact", order: 1 },
 ];
 
@@ -125,119 +128,120 @@ export const defaultNews: News[] = [
 
 // TODO: update this with the content from the current site
 export const defaultProjects: Project[] = [
-  {
-    image: "/images/hero-dover-towers-3.jpg",
-    category: "Commercial",
-    blurb: "Hospitality",
-    title: "Dover Hotel Annex",
-    description:
-      "An architectural gem blending luxury hospitality with structural precision in the heart of Lagos.",
-    isFeatured: true,
-    completedAt: "2024",
-    location: "Lagos, Abuja",
-  },
-  {
-    image: "/images/hero-aatc-day-2.jpg",
-    category: "Commercial",
-    blurb: "Financial Hub",
-    title: "Afrexim Tower",
-    isFeatured: true,
-    completedAt: "2024",
-    location: "Lagos, Abuja",
-  },
-  {
-    image: "/images/hero-amce-medical-1.jpg",
-    category: "Commercial",
-    blurb: "Healthcare",
-    title: "AMCE Medical Complex",
-    isFeatured: true,
-    completedAt: "2024",
-    location: "Lagos, Abuja",
-  },
-  {
-    image: "/images/hero-national-theatre-ext-2.jpg",
-    category: "Infrastructure",
-    blurb: "National Monument",
-    title: "National Theatre",
-    description:
-      "Restoring an icon: A comprehensive technical restoration of one of Africa's most significant cultural landmarks.",
-    isFeatured: true,
-    completedAt: "2024",
-    location: "Lagos, Abuja",
-  },
+  ...currentWebsiteProjects,
+  // {
+  //   images: [{ url: "/images/hero-dover-towers-3.jpg" }],
+  //   category: "Commercial",
+  //   blurb: "Hospitality",
+  //   title: "Dover Hotel Annex",
+  //   description:
+  //     "An architectural gem blending luxury hospitality with structural precision in the heart of Lagos.",
+  //   isFeatured: true,
+  //   completedAt: "2024",
+  //   location: "Lagos, Abuja",
+  // },
+  // {
+  //   images: [{ url: "/images/hero-aatc-day-2.jpg" }],
+  //   category: "Commercial",
+  //   blurb: "Financial Hub",
+  //   title: "Afrexim Tower",
+  //   isFeatured: true,
+  //   completedAt: "2024",
+  //   location: "Lagos, Abuja",
+  // },
+  // {
+  //   images: [{ url: "/images/hero-amce-medical-1.jpg" }],
+  //   category: "Commercial",
+  //   blurb: "Healthcare",
+  //   title: "AMCE Medical Complex",
+  //   isFeatured: true,
+  //   completedAt: "2024",
+  //   location: "Lagos, Abuja",
+  // },
+  // {
+  //   images: [{ url: "/images/hero-national-theatre-ext-2.jpg" }],
+  //   category: "Infrastructure",
+  //   blurb: "National Monument",
+  //   title: "National Theatre",
+  //   description:
+  //     "Restoring an icon: A comprehensive technical restoration of one of Africa's most significant cultural landmarks.",
+  //   isFeatured: true,
+  //   completedAt: "2024",
+  //   location: "Lagos, Abuja",
+  // },
   // --------------------------------------------------------------------------------------------
-  {
-    image: "/images/placeholder.jpg",
-    category: "Commercial",
-    blurb: "National Monument",
-    title: "The Wings Towers",
-    completedAt: "2017",
-    location: "Victoria Island, Lagos",
-  },
-  {
-    image: "/images/placeholder.jpg",
-    category: "Commercial",
-    blurb: "National Monument",
-    title: "Dover Towers",
-    completedAt: "2021",
-    location: "Ikoyi, Lagos",
-  },
-  {
-    image: "images/bld-seac.jpg",
-    category: "Residential",
-    blurb: "National Monument",
-    title: "Seac Building",
-    completedAt: "2019",
-    location: "Marina, Lagos",
-  },
-  {
-    image: "/images/placeholder.jpg",
-    category: "Infrastructure",
-    blurb: "National Monument",
-    title: "Coastal Link Expressway",
-    completedAt: "2023",
-    location: "Lagos State",
-  },
-  {
-    image: "/images/placeholder.jpg",
-    category: "Industrial",
-    blurb: "National Monument",
-    title: "Epe Manufacturing Hub",
-    completedAt: "2022",
-    location: "Epe, Lagos",
-  },
-  {
-    image: "/images/placeholder.jpg",
-    category: "Commercial",
-    blurb: "National Monument",
-    title: "Innovation Center",
-    completedAt: "2020",
-    location: "Abuja, FCT",
-  },
-  {
-    image: "/images/placeholder.jpg",
-    category: "Commercial",
-    blurb: "National Monument",
-    title: "Metropolitan Plaza",
-    completedAt: "2018",
-    location: "Lagos Island",
-  },
-  {
-    image: "/images/placeholder.jpg",
-    category: "Residential",
-    blurb: "National Monument",
-    title: "Crystal Villas",
-    completedAt: "2022",
-    location: "Banana Island, Lagos",
-  },
-  {
-    image: "/images/placeholder.jpg",
-    category: "Infrastructure",
-    blurb: "National Monument",
-    title: "Mainland Overpass",
-    completedAt: "2024",
-    location: "Surulere, Lagos",
-  },
+  // {
+  //   images: [{ url: "/images/placeholder.jpg" }],
+  //   category: "Commercial",
+  //   blurb: "National Monument",
+  //   title: "The Wings Towers",
+  //   completedAt: "2017",
+  //   location: "Victoria Island, Lagos",
+  // },
+  // {
+  //   images: [{ url: "/images/placeholder.jpg" }],
+  //   category: "Commercial",
+  //   blurb: "National Monument",
+  //   title: "Dover Towers",
+  //   completedAt: "2021",
+  //   location: "Ikoyi, Lagos",
+  // },
+  // {
+  //   images: [{ url: "images/bld-seac.jpg" }],
+  //   category: "Residential",
+  //   blurb: "National Monument",
+  //   title: "Seac Building",
+  //   completedAt: "2019",
+  //   location: "Marina, Lagos",
+  // },
+  // {
+  //   images: [{ url: "/images/placeholder.jpg" }],
+  //   category: "Infrastructure",
+  //   blurb: "National Monument",
+  //   title: "Coastal Link Expressway",
+  //   completedAt: "2023",
+  //   location: "Lagos State",
+  // },
+  // {
+  //   images: [{ url: "/images/placeholder.jpg" }],
+  //   category: "Industrial",
+  //   blurb: "National Monument",
+  //   title: "Epe Manufacturing Hub",
+  //   completedAt: "2022",
+  //   location: "Epe, Lagos",
+  // },
+  // {
+  //   images: [{ url: "/images/placeholder.jpg" }],
+  //   category: "Commercial",
+  //   blurb: "National Monument",
+  //   title: "Innovation Center",
+  //   completedAt: "2020",
+  //   location: "Abuja, FCT",
+  // },
+  // {
+  //   images: [{ url: "/images/placeholder.jpg" }],
+  //   category: "Commercial",
+  //   blurb: "National Monument",
+  //   title: "Metropolitan Plaza",
+  //   completedAt: "2018",
+  //   location: "Lagos Island",
+  // },
+  // {
+  //   images: [{ url: "/images/placeholder.jpg" }],
+  //   category: "Residential",
+  //   blurb: "National Monument",
+  //   title: "Crystal Villas",
+  //   completedAt: "2022",
+  //   location: "Banana Island, Lagos",
+  // },
+  // {
+  //   images: [{ url: "/images/placeholder.jpg" }],
+  //   category: "Infrastructure",
+  //   blurb: "National Monument",
+  //   title: "Mainland Overpass",
+  //   completedAt: "2024",
+  //   location: "Surulere, Lagos",
+  // },
 ];
 
 // export const defaultCoreServices: Service[] = [
@@ -469,6 +473,91 @@ export const defaultServices: Service[] = [
   },
 ];
 
+export const defaultCollaborators: Collaborator[] = [
+  {
+    title: "ALUMETAL Ag",
+    image: "/images/clb-logo1.jpg",
+    links: [],
+    description:
+      "Building envelope technologies, suspended ceilings, windows & securitydoors.",
+    isCore: false,
+  },
+  {
+    title: "ASA SECURITY Ltd.",
+    image: "/images/clb-logo2.jpg",
+    links: [],
+    description: "Security technology services.",
+    isCore: false,
+  },
+  {
+    title: "CFAO Group",
+    image: "/images/clb-logo3.jpg",
+    links: [],
+    description: "Passengers and cargo lifts solutions and maintenance.",
+    isCore: false,
+  },
+  {
+    title: "ETCO (Nigeria) Ltd. - Electra Group",
+    image: "/images/clb-logo4.jpg",
+    links: [],
+    description:
+      "Electrical and mechanical engineering construction and maintenance.",
+    isCore: false,
+  },
+  {
+    title: "JMG Ltd.",
+    image: "/images/clb-logo5.jpg",
+    links: [],
+    description:
+      "Power and generators, passengers lift and façade cleaning solutions.",
+    isCore: false,
+  },
+  {
+    title: "LAMBERT ELECTROMEC Ltd.",
+    image: "/images/clb-logo6.jpg",
+    links: [],
+    description:
+      "Electrical and mechanical engineering construction and maintenance.",
+    isCore: false,
+  },
+  {
+    title: "MANTRAC Nigeria Ltd.",
+    image: "/images/clb-logo7.jpg",
+    links: [],
+    description:
+      "Caterpillar authorized dealer in Nigeria, for generators maintenance and services.",
+    isCore: false,
+  },
+  {
+    title: "MITSULIFT Ltd.",
+    image: "/images/clb-logo8.jpg",
+    links: [],
+    description: "Mitsubishi Electric Corp. elevators and escalators.",
+    isCore: false,
+  },
+  {
+    title: "NGS International Ltd.",
+    image: "/images/clb-logo9.jpg",
+    links: [],
+    description: "Security systems & technologies.",
+    isCore: false,
+  },
+  {
+    title: "SURVEILLANT FIRE Ltd.",
+    image: "/images/clb-logo10.jpg",
+    links: [],
+    description: "Fire and security system solutions and maintenance.",
+    isCore: false,
+  },
+  {
+    title: "WAEP Nigeria Ltd.",
+    image: "/images/clb-logo11.jpg",
+    links: [],
+    description: "Electrical and mechanical plant engineering maintenance.",
+    isCore: false,
+  },
+];
+
 // TODO: update these with the correct data
 export const defaultStats: Stat[] = [
   { title: "Years of Excellence", value: "90+", section: StatSection.GENERAL },
@@ -678,6 +767,30 @@ export const defaultSections: Section[] = [
     content:
       "Contact our expert team today to discuss your next landmark project and experience the Cappa and D'Alberto standard.",
     links: [{ title: "Start a Consultation", url: "/contact" }],
+  },
+  // ------------------------------------------------------------------------
+  {
+    title: "We Build Together",
+    section: SiteSections.COLLABORATORS_HERO,
+    subTitle: "Collaborating with Partners for a Sustainable Future",
+    // blurb: "Our Partners",
+    images: [
+      {
+        description: "Services Page Hero Image",
+        url: "/images/hero-wings-complex-2.jpg",
+      },
+    ],
+    links: [
+      // { title: "Explore Our Services", url: "#services" },
+      // { title: "Our History", url: "/about" },
+    ],
+  },
+  {
+    title: "Want to Collaborate with Us?",
+    section: SiteSections.COLLABORATORS_CTA,
+    content:
+      "Contact our expert team today to discuss your next landmark project and experience the Cappa and D'Alberto standard.",
+    links: [{ title: "Contact Us", url: "/contact" }],
   },
   // ------------------------------------------------------------------------
   {

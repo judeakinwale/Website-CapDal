@@ -1,21 +1,22 @@
-import { Project } from "@/types/project";
+import { Project, ProjectImage } from "@/types/project";
 import { cn } from "@/lib/utils";
 
 interface FeaturedProjectCardProps extends Partial<Project> {
   title: string;
-  image: string;
+  images?: ProjectImage[];
   variant?: "wide" | "normal";
 }
 
 const FeaturedProjectCard: React.FC<FeaturedProjectCardProps> = ({
   title,
-  image,
+  images,
   description,
   category,
   completedAt,
   variant,
 }) => {
-  const isWide = variant === "wide" || !!description;
+  const isWide = variant === "wide"; // || !!description;
+  const mainImage = images?.[0]?.url;
 
   return (
     <div
@@ -26,8 +27,8 @@ const FeaturedProjectCard: React.FC<FeaturedProjectCardProps> = ({
     >
       <img
         alt={title}
-        className="w-full h-full object-cover lg:group-hover:scale-110 lg:group-hover:blur-xs transition-all duration-1000"
-        src={image}
+        className="w-full h-full object-cover lg:group-hover:scale-110 lg:group-hover:blur-[2px] transition-all duration-1000"
+        src={mainImage}
       />
       <div className="absolute inset-0 flex flex-col justify-end gap-4 p-6 md:p-12 bg-linear-0 from-black/20 to-transparent md:opacity-0 lg:group-hover:opacity-100 transition-all duration-500 ">
         {!!category && (
@@ -36,7 +37,9 @@ const FeaturedProjectCard: React.FC<FeaturedProjectCardProps> = ({
           </span>
         )}
         <h3 className="text-3xl font-bold">{title}</h3>
-        {!!description && <p className="line-clamp-4">{description}</p>}
+        {!!description && isWide && (
+          <p className="line-clamp-4">{description}</p>
+        )}
       </div>
     </div>
   );

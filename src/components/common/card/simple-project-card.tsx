@@ -10,7 +10,7 @@ interface SimpleProjectCardProps extends Partial<Project> {
 
 const SimpleProjectCard: React.FC<SimpleProjectCardProps> = ({
   title,
-  image,
+  images,
   description,
   category,
   location,
@@ -20,6 +20,8 @@ const SimpleProjectCard: React.FC<SimpleProjectCardProps> = ({
 }) => {
   const dateCompleted = new Date(completedAt!).getFullYear();
   // width styling: min-w-64 max-w-md w-full
+  const mainImage = images?.[0]?.url;
+
   return (
     <div
       className={cn(
@@ -30,7 +32,7 @@ const SimpleProjectCard: React.FC<SimpleProjectCardProps> = ({
       <div className="relative aspect-3/4 overflow-hidden">
         <img
           className="w-full h-full object-cover grayscale-0 lg:grayscale-0transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
-          src={image}
+          src={mainImage}
         />
         {/* hover info */}
         <div className="absolute inset-0 flex justify-center items-end bg-linear-0 from-primary/95 to-primary/0 from-0% to-60% lg:translate-y-full group-hover:translate-y-0 group-hover:opacity-100 transition-transform duration-500">
