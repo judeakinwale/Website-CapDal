@@ -1,3 +1,4 @@
+import { defaultMetadata } from "@/components/metadata";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -7,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/private/", "/admin/"],
     },
-    sitemap: "https://capdal.com/sitemap.xml",
+    sitemap: `${defaultMetadata.baseUrl}/sitemap.xml`,
   };
 }

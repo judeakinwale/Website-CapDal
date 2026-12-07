@@ -19,8 +19,8 @@ const ServicesClient = () => {
 
   const { data: services = defaultServices } = useGetItems<Service>("/service");
 
-  // core services are only used on the homepage
-  const nonCoreServices = services?.filter((s) => !s.isCore);
+  // core services are also used on the homepage
+  const allServices = services?.filter((s) => !s.isCore || s.isCore);
 
   const servicesCtaSection =
     sections.find((s) => s.section === SiteSections.SERVICES_CTA) ||
@@ -60,11 +60,11 @@ const ServicesClient = () => {
               <div className="h-1 w-24 bg-primary"></div>
             </div> */}
             {/* services list */}
-            {!!nonCoreServices?.length && (
+            {!!allServices?.length && (
               <div className="relative min-h-64 w-full flex flex-col justify-center items-center gap-8">
-                {nonCoreServices?.map((n, i) => {
+                {allServices?.map((n, i) => {
                   const { image, background, bulletpoint } =
-                    geServiceVariantByIndex(i);
+                    geServiceVariantByIndex(i + 1);
                   return (
                     <SimpleServiceSection
                       key={n.title}
@@ -84,9 +84,7 @@ const ServicesClient = () => {
                 })}
               </div>
             )}
-            {!nonCoreServices?.length && (
-              <NoItemFound text="No Services Found" />
-            )}
+            {!allServices?.length && <NoItemFound text="No Services Found" />}
           </div>
         </div>
         {/* services */}

@@ -227,7 +227,7 @@ const Header = () => {
           <div className="flex items-center gap-2">
             <Link className="" href="/">
               <Image
-                alt={hs?.images?.[0]?.description || "Cappa & D'Alberto"}
+                alt={hs?.images?.[0]?.description || "Cappa and D'Alberto"}
                 className="h-10 w-52 object-contain"
                 width={203}
                 height={40}

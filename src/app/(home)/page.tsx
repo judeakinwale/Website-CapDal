@@ -1,6 +1,11 @@
 import { defaultMetadata } from "@/components/metadata";
 import { Metadata } from "next";
 import LandingClient from "./Landing";
+import {
+  baseJsonLd,
+  JsonLdData,
+  JsonLdInjector,
+} from "@/components/seo/json-ld-injector";
 
 export const metadata: Metadata = {
   title: `Home | ${defaultMetadata.baseTitle}`,
@@ -9,11 +14,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Home | ${defaultMetadata.baseTitle}`,
     description: `${defaultMetadata.description}`,
-    url: "https://capdal.com",
+    url: `${defaultMetadata.baseUrl}`,
     siteName: `${defaultMetadata.baseTitle}`,
     // images: [
     //   {
-    //     url: "https://mywebsite.com",
+    //     url: `${defaultMetadata.baseUrl}`,
     //     width: 1200,
     //     height: 630,
     //   },
@@ -22,8 +27,17 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLdData: JsonLdData = {
+  ...baseJsonLd,
+};
+
 const Landing = () => {
-  return <LandingClient />;
+  return (
+    <>
+      <JsonLdInjector data={jsonLdData} />
+      <LandingClient />
+    </>
+  );
 };
 
 export default Landing;

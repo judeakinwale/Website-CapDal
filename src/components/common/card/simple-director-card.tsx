@@ -15,7 +15,7 @@ const SimpleDirectorCard: React.FC<SimpleDirectorCardProps> = ({
     <div className="group relative overflow-hidden w-full bg-black/2 hover:shadow-sm transition-all duration-300">
       <div className="relative aspect-3/4 overflow-hidden">
         <img
-          className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0 grayscale"
+          className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0 grayscale-0"
           src={image}
         />
         {/* hover info */}

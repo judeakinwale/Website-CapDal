@@ -69,11 +69,13 @@
 
 :root {
   /* custom colors */
-  --primary: oklch(55.306% 0.19866 28.315);
+  /* --capdal-red: #BB1C1B; */
+  /* --capdal-grey: #454444; */
+  --primary: #bb1c1b; /* oklch(55.306% 0.19866 28.315); */
   --dark-primary: oklch(37.867% 0.12907 27.279);
   --light-primary: oklch(65.997% 0.20351 33.102);
   --very-light-primary: oklch(76.588% 0.11835 65.997);
-  --secondary-alt: oklch(58.539% 0.00848 260.819);
+  --secondary-alt: #454444; /* oklch(58.539% 0.00848 260.819); */
   --dark-secondary: oklch(33.064% 0.0033 48.192);
   --tertiary: oklch(59.485% 0.20259 33.206);
   --muted-tertiary: oklch(76.588% 0.11835 65.997);
@@ -116,11 +118,11 @@
 
 .dark {
   /* custom colors */
-  /* --primary: oklch(55.306% 0.19866 28.315); */
+  --primary: #bb1c1b; /* oklch(55.306% 0.19866 28.315); */
   --dark-primary: oklch(37.867% 0.12907 27.279);
   --light-primary: oklch(65.997% 0.20351 33.102);
   --very-light-primary: oklch(76.588% 0.11835 65.997);
-  --secondary-alt: oklch(58.539% 0.00848 260.819);
+  --secondary-alt: #454444; /* oklch(58.539% 0.00848 260.819); */
   --dark-secondary: oklch(33.064% 0.0033 48.192);
   --tertiary: oklch(59.485% 0.20259 33.206);
   --muted-tertiary: oklch(76.588% 0.11835 65.997);
@@ -133,7 +135,7 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.444 0.177 26.899);
+  /* --primary: oklch(0.444 0.177 26.899); */
   --primary-foreground: oklch(0.971 0.013 17.38);
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);

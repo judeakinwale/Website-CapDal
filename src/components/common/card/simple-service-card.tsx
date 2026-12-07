@@ -14,6 +14,8 @@ const SimpleServiceCard: React.FC<SimpleServiceCardProps> = ({
   link,
 }) => {
   const mainImage = images?.[0];
+  const lastImage = images?.[images.length - 1];
+  const image = lastImage || mainImage;
 
   const renderedCard = (
     <div className="relative group w-full bg-white shadow-sm overflow-hidden hover:-translate-y-2 transition-all duration-500">
@@ -21,7 +23,7 @@ const SimpleServiceCard: React.FC<SimpleServiceCardProps> = ({
         <img
           alt={mainImage?.description || title}
           className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
-          src={mainImage?.url}
+          src={image?.url}
         />
       </div>
       <div className="relative h-full flex flex-col justify-between gap-4">
