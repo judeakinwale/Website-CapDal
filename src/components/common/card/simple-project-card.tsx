@@ -18,7 +18,7 @@ const SimpleProjectCard: React.FC<SimpleProjectCardProps> = ({
   className,
   link,
 }) => {
-  const dateCompleted = new Date(completedAt!).getFullYear();
+  const dateCompleted = completedAt ? new Date(completedAt!).getFullYear() : "";
   // width styling: min-w-64 max-w-md w-full
   const mainImage = images?.[0]?.url;
 

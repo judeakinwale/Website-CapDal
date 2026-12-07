@@ -62,7 +62,9 @@ export const defaultProjectCategories: ProjectCategory[] = [
   { title: "Infrastructure" },
   { title: "Residential" },
   { title: "Commercial" },
+  { title: "Places of Worship" },
   { title: "Industrial" },
+  { title: "On Going" },
 ];
 
 export const defaultNewsCategories: NewsCategory[] = [
