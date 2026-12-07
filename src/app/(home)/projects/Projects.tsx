@@ -69,10 +69,10 @@ const ProjectsClient = () => {
 
   const categoryProjects = showAll
     ? groupedProjects[selectedCategory]
-    : groupedProjects[selectedCategory].slice(0, 6);
+    : groupedProjects[selectedCategory]?.slice(0, 6);
 
   const hideShowAllBtn =
-    showAll || groupedProjects[selectedCategory].length <= defaultProjectCount;
+    showAll || groupedProjects[selectedCategory]?.length <= defaultProjectCount;
 
   const projectsProjectsSection =
     sections.find((s) => s.section === SiteSections.PROJECTS_PROJECTS) ||
@@ -145,7 +145,7 @@ const ProjectsClient = () => {
                   <SimpleProjectCard
                     key={d.title}
                     title={d.title}
-                    image={d.image}
+                    images={d.images}
                     description={d.description}
                     category={d.category}
                     location={d.location}
@@ -157,7 +157,9 @@ const ProjectsClient = () => {
               </div>
             )}
             {!categoryProjects?.length && (
-              <NoItemFound text="No Projects Found" />
+              <NoItemFound
+                text={`No ${selectedCategory !== defaultCategory ? `${selectedCategory} ` : ""}Projects Found`}
+              />
             )}
             <div
               className={cn("flex justify-center", hideShowAllBtn && "hidden ")}

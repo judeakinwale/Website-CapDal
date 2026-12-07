@@ -8,7 +8,7 @@ export interface NoItemFoundProps {
 const NoItemFound = ({ text = "No Items Found" }: NoItemFoundProps) => {
   return (
     <div className="overflow-hidden w-full h-125 relative flex items-center justify-center gap-4 p-12 bg-white text-black/80">
-      <div className="w-full max-w-xl h-full flex items-center justify-center text-[5vw] font-semibold text-center">
+      <div className="w-full max-w-xl h-full flex items-center justify-center text-[3vw] font-semibold text-center capitalize">
         {text}
       </div>
       <div className="w-full max-w-xl h-full flex items-center justify-center">

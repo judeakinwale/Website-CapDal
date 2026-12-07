@@ -41,7 +41,7 @@ const LandingClient = () => {
   );
 
   const coreServices = services?.filter((s) => s.isCore);
-  const featuredProjects = projects?.filter((p) => p.isFeatured);
+  const featuredProjects = projects?.filter((p) => p.isFeatured).slice(0, 4);
 
   const whoWeAreSection =
     sections.find((s) => s.section === SiteSections.WHO_WE_ARE) ||
@@ -215,14 +215,15 @@ const LandingClient = () => {
             </div>
             {!!featuredProjects?.length && (
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto">
-                {featuredProjects?.map((p) => {
+                {featuredProjects?.map((p, i) => {
                   return (
                     <FeaturedProjectCard
-                      key={p.title + p.category}
+                      key={p.title + p.category + 1}
                       title={p.title}
-                      image={p.image}
+                      images={p.images}
                       category={p.category}
                       description={p.description}
+                      variant={i % 3 === 0 ? "wide" : "normal"}
                     />
                   );
                 })}
