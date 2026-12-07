@@ -10,7 +10,7 @@ export interface ImgParams {
 }
 
 export interface OpenGraphImageProps {
-  params: Promise<ImgParams>;
+  params?: Promise<ImgParams>;
   title?: string;
   style?: CSSProperties;
 }
@@ -20,7 +20,7 @@ export default async function OpenGraphImage({
   title,
   style,
 }: OpenGraphImageProps) {
-  const { id, slug } = await params;
+  const { id, slug } = (await params) || {};
   console.log({ id, slug, title });
 
   // Fetch your page data (e.g., title, author, date) using the slug
