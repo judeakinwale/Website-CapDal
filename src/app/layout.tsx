@@ -59,6 +59,7 @@ const geistMono = Geist_Mono({
 const analyticsApiKey = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_API_KEY;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(defaultMetadata.baseUrl),
   title: defaultMetadata.baseTitle,
   description: defaultMetadata.description,
 };

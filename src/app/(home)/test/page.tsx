@@ -5,6 +5,7 @@ import {
   JsonLdData,
   JsonLdInjector,
 } from "@/components/seo/json-ld-injector";
+import { pageImages } from "@/components/seo/open-graph-page-images";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -16,13 +17,7 @@ export const metadata: Metadata = {
     description: `${defaultMetadata.description}`,
     url: `${defaultMetadata.baseUrl}`,
     siteName: `${defaultMetadata.baseTitle}`,
-    // images: [
-    //   {
-    //     url: "https://mywebsite.com",
-    //     width: 1200,
-    //     height: 630,
-    //   },
-    // ],
+    images: pageImages.test,
     type: "website",
   },
 };

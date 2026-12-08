@@ -9,6 +9,7 @@ import {
   JsonLdInjector,
 } from "@/components/seo/json-ld-injector";
 import { truncateText } from "@/utils/text";
+import { pageImages } from "@/components/seo/open-graph-page-images";
 
 const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -42,6 +43,14 @@ export async function generateMetadata(
       description: `${newsItem?.title} - ${truncateText(newsItem?.body || "", 75)}`,
       url: `${defaultMetadata.baseUrl}/news/${id}`,
       siteName: `${defaultMetadata.baseTitle}`,
+      images: [
+        {
+          url: newsItem?.image || pageImages.news.url,
+          width: 1200,
+          height: 630,
+          alt: newsItem?.title,
+        },
+      ],
       type: "website",
     },
   };
