@@ -6,6 +6,7 @@ import {
   JsonLdData,
   JsonLdInjector,
 } from "@/components/seo/json-ld-injector";
+import { pageImages } from "@/components/seo/open-graph-page-images";
 
 export const metadata: Metadata = {
   title: `Careers | ${defaultMetadata.baseTitle}`,
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     description: `${defaultMetadata.description}`,
     url: `${defaultMetadata.baseUrl}/careers`,
     siteName: `${defaultMetadata.baseTitle}`,
+    images: pageImages.careers,
     type: "website",
   },
 };
