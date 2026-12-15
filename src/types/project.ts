@@ -1,8 +1,8 @@
-import { DefaultItem, DefaultSimpleLink } from "./default";
+import { DefaultImage, DefaultItem } from "./default";
 
 export interface ProjectCategory extends DefaultItem {}
 
-export interface ProjectImage extends DefaultSimpleLink {}
+export interface ProjectImage extends DefaultImage {}
 
 export interface Project extends DefaultItem {
   title: string;

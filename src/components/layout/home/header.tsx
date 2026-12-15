@@ -20,6 +20,7 @@ import { defaultNavLinks, defaultSections } from "@/sample-data";
 import React from "react";
 import { X, Menu } from "lucide-react";
 import { Section, SiteSections } from "@/types/section";
+import Announcement from "./announcement";
 
 interface NavLinkContentItemProps extends React.ComponentPropsWithoutRef<"li"> {
   href: string;
@@ -214,64 +215,67 @@ const Header = () => {
   }, []);
 
   return (
-    <nav
-      ref={navRef}
-      className={cn(
-        "fixed z-20 top-0 w-full backdrop-blur-md text-3xl border-b border-white/5 shadow-md",
-        hasScrolled && "bg-primary/90",
-      )}
-      id="top-nav"
-    >
-      <div className="flex justify-center">
-        <div className="w-full container flex justify-between items-center gap-8 p-4">
-          <div className="flex items-center gap-2">
-            <Link className="" href="/">
-              <Image
-                alt={hs?.images?.[0]?.description || "Cappa and D'Alberto"}
-                className="h-10 w-52 object-contain"
-                width={203}
-                height={40}
-                src={hs?.images?.[0]?.url || LOGO_URL}
-              />
-            </Link>
-          </div>
-          <div className="flex items-center gap-4">
-            <div className="hidden md:flex items-center gap-8">
-              {renderedNavMenu}
+    <>
+      <Announcement />
+      <nav
+        ref={navRef}
+        className={cn(
+          "fixed z-20 top-0 w-full backdrop-blur-md text-3xl border-b border-white/5 shadow-md",
+          hasScrolled && "bg-primary/90",
+        )}
+        id="top-nav"
+      >
+        <div className="flex justify-center">
+          <div className="w-full container flex justify-between items-center gap-8 p-4">
+            <div className="flex items-center gap-2">
+              <Link className="" href="/">
+                <Image
+                  alt={hs?.images?.[0]?.description || "Cappa and D'Alberto"}
+                  className="h-10 w-52 object-contain"
+                  width={203}
+                  height={40}
+                  src={hs?.images?.[0]?.url || LOGO_URL}
+                />
+              </Link>
             </div>
-          </div>
+            <div className="flex items-center gap-4">
+              <div className="hidden md:flex items-center gap-8">
+                {renderedNavMenu}
+              </div>
+            </div>
 
-          <div className="flex justify-center items-center gap-2">
-            <Link href="/contact" className="flex">
-              <Button
-                className={cn(
-                  "bg-white text-primary text-sm font-bold uppercase hover:bg-black hover:text-white transition-all duration-300",
-                )}
-              >
-                {hcs?.title || "Contact Us"}
-              </Button>
-            </Link>
-          </div>
+            <div className="flex justify-center items-center gap-2">
+              <Link href="/contact" className="flex">
+                <Button
+                  className={cn(
+                    "bg-white text-primary text-sm font-bold uppercase hover:bg-black hover:text-white transition-all duration-300",
+                  )}
+                >
+                  {hcs?.title || "Contact Us"}
+                </Button>
+              </Link>
+            </div>
 
-          <div
-            className="flex md:hidden p-2 text-white"
-            onClick={toggleMobileNav}
-          >
-            {mobileNavOpen ? <X /> : <Menu />}
             <div
-              className={cn(
-                mobileNavOpen
-                  ? "absolute top-18 right-0 w-full flex flex-col gap-1 bg-secondary-alt/95 p-8 border-2 border-transparent"
-                  : "hidden",
-              )}
+              className="flex md:hidden p-2 text-white"
               onClick={toggleMobileNav}
             >
-              <div className="w-full flex flex-col">{renderedNavMenu}</div>
+              {mobileNavOpen ? <X /> : <Menu />}
+              <div
+                className={cn(
+                  mobileNavOpen
+                    ? "absolute top-18 right-0 w-full flex flex-col gap-1 bg-secondary-alt/95 p-8 border-2 border-transparent"
+                    : "hidden",
+                )}
+                onClick={toggleMobileNav}
+              >
+                <div className="w-full flex flex-col">{renderedNavMenu}</div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </>
   );
 };
 

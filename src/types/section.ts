@@ -1,4 +1,9 @@
-import { DefaultBulletPoint, DefaultItem, DefaultSimpleLink } from "./default";
+import {
+  DefaultBulletPoint,
+  DefaultImage,
+  DefaultItem,
+  DefaultSimpleLink,
+} from "./default";
 
 export enum SiteSections {
   HEADER = "header",
@@ -38,7 +43,7 @@ export enum SiteSections {
   NEWS_HERO = "news-hero",
 }
 
-export interface SectionImage extends DefaultSimpleLink {}
+export interface SectionImage extends DefaultImage {}
 
 export interface SectionLink extends DefaultSimpleLink {
   title: string;

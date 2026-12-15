@@ -25,20 +25,22 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { BaseFieldProps } from "../types/field.type";
 
 type DateFieldMode = "date" | "datetime";
 
-type DateFieldProps<TFieldValues extends FieldValues> = {
-  control: Control<TFieldValues>;
-  name: FieldPath<TFieldValues>;
-  label?: string;
-  description?: string;
-  placeholder?: string;
-  mode?: DateFieldMode;
-  required?: boolean;
-  disabled?: boolean;
-  className?: string;
-};
+export type DateFieldProps<TFieldValues extends FieldValues> =
+  BaseFieldProps<TFieldValues> & {
+    // control: Control<TFieldValues>;
+    // name: FieldPath<TFieldValues>;
+    // label?: string;
+    // description?: string;
+    // placeholder?: string;
+    mode?: DateFieldMode;
+    // required?: boolean;
+    // disabled?: boolean;
+    // className?: string;
+  };
 
 function DateField<TFieldValues extends FieldValues>({
   control,
@@ -56,9 +58,11 @@ function DateField<TFieldValues extends FieldValues>({
       control={control}
       name={name}
       render={({ field, fieldState }) => {
-        const dateValue =
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          (field.value as any) instanceof Date ? field.value : undefined;
+        const dateValue = field.value
+          ? (field.value as unknown) instanceof Date
+            ? field.value
+            : new Date(field.value)
+          : undefined;
 
         function handleTimeChange(e: React.ChangeEvent<HTMLInputElement>) {
           if (!dateValue) return;

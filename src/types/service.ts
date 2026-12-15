@@ -1,6 +1,11 @@
-import { DefaultBulletPoint, DefaultItem, DefaultSimpleLink } from "./default";
+import {
+  DefaultBulletPoint,
+  DefaultImage,
+  DefaultItem,
+  DefaultSimpleLink,
+} from "./default";
 
-export interface ServiceImage extends DefaultSimpleLink {}
+export interface ServiceImage extends DefaultImage {}
 
 export interface ServiceLink extends DefaultSimpleLink {
   title: string;

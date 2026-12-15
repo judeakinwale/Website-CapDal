@@ -26,18 +26,20 @@ import { cn } from "@/lib/utils";
 import type { User } from "@/types/user";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/context/auth-context";
+import { BaseFieldProps } from "../types/field.type";
 
-type UserSelectFieldProps<TFieldValues extends FieldValues> = {
-  control: Control<TFieldValues>;
-  name: FieldPath<TFieldValues>;
-  label?: string;
-  description?: string;
-  placeholder?: string;
-  required?: boolean;
-  disabled?: boolean;
-  className?: string;
-  getValue?: (user: User) => unknown;
-};
+export type UserSelectFieldProps<TFieldValues extends FieldValues> =
+  BaseFieldProps<TFieldValues> & {
+    // control: Control<TFieldValues>;
+    // name: FieldPath<TFieldValues>;
+    // label?: string;
+    // description?: string;
+    // placeholder?: string;
+    // required?: boolean;
+    // disabled?: boolean;
+    // className?: string;
+    getValue?: (user: User) => unknown;
+  };
 
 function UserSelectField<TFieldValues extends FieldValues>({
   control,

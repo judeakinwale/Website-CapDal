@@ -21,24 +21,20 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Asterisk } from "lucide-react";
+import { BaseFieldProps, SelectOption } from "../types/field.type";
 
-type SelectOption = {
-  value: string;
-  label: string;
-  disabled?: boolean;
-};
-
-type SelectFieldProps<TFieldValues extends FieldValues> = {
-  control: Control<TFieldValues>;
-  name: FieldPath<TFieldValues>;
-  options: SelectOption[];
-  label?: string;
-  description?: string;
-  placeholder?: string;
-  required?: boolean;
-  disabled?: boolean;
-  className?: string;
-};
+export type SelectFieldProps<TFieldValues extends FieldValues> =
+  BaseFieldProps<TFieldValues> & {
+    // control: Control<TFieldValues>;
+    // name: FieldPath<TFieldValues>;
+    options: SelectOption[];
+    // label?: string;
+    // description?: string;
+    // placeholder?: string;
+    // required?: boolean;
+    // disabled?: boolean;
+    // className?: string;
+  };
 
 function SelectField<TFieldValues extends FieldValues>({
   control,

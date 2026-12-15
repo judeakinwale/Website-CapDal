@@ -40,3 +40,6 @@ export const getFormDataHeaders = (token?: string) => {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 };
+
+export const logError = (e: unknown, msg?: string) =>
+  console.error(msg ? `${msg}: ${e}` : e);

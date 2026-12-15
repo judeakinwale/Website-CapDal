@@ -1,9 +1,22 @@
-import React from 'react'
+import ScrollToTop from "../scroll-to-top";
+import Header from "./header";
+import Sidebar from "./sidebar";
 
-const AdminLayout = () => {
-  return (
-    <div>AdminLayout</div>
-  )
+interface AdminLayoutProps {
+  children: React.ReactNode;
 }
 
-export default AdminLayout
+const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
+  return (
+    <div className="min-h-dvh w-screen bg-secondary">
+      <Sidebar />
+      <div className="">
+        <Header />
+        {children}
+      </div>
+      <ScrollToTop />
+    </div>
+  );
+};
+
+export default AdminLayout;

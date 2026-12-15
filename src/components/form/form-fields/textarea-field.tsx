@@ -13,32 +13,35 @@ import {
   FieldError,
   FieldLabel,
 } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Asterisk } from "lucide-react";
+import { TextareaHTMLAttributes } from "react";
+import { BaseFieldProps } from "../types/field.type";
 
-type InputFieldProps<TFieldValues extends FieldValues> = {
-  control: Control<TFieldValues>;
-  name: FieldPath<TFieldValues>;
-  label?: string;
-  description?: string;
-  placeholder?: string;
-  type?: React.HTMLInputTypeAttribute;
-  required?: boolean;
-  disabled?: boolean;
-  className?: string;
-};
+export type TextareaFieldProps<TFieldValues extends FieldValues> =
+  React.ComponentProps<"textarea"> &
+    BaseFieldProps<TFieldValues> & {
+      // control: Control<TFieldValues>;
+      // name: FieldPath<TFieldValues>;
+      // label?: string;
+      // description?: string;
+      // placeholder?: string;
+      // required?: boolean;
+      // disabled?: boolean;
+      // className?: string;
+    };
 
-function InputField<TFieldValues extends FieldValues>({
+function TextareaField<TFieldValues extends FieldValues>({
   control,
   name,
   label,
   description,
   placeholder,
-  type = "text",
   required,
   disabled,
   className,
-}: InputFieldProps<TFieldValues>) {
+  ...props
+}: TextareaFieldProps<TFieldValues>) {
   return (
     <Controller
       control={control}
@@ -59,13 +62,13 @@ function InputField<TFieldValues extends FieldValues>({
               )}
             </FieldLabel>
           )}
-          <Input
+          <Textarea
             {...field}
-            type={type}
             placeholder={placeholder}
             disabled={disabled}
             aria-invalid={!!fieldState.error}
             aria-required={required}
+            {...props}
           />
           {description && <FieldDescription>{description}</FieldDescription>}
           <FieldError errors={[fieldState.error]} />
@@ -75,4 +78,4 @@ function InputField<TFieldValues extends FieldValues>({
   );
 }
 
-export { InputField };
+export { TextareaField };
