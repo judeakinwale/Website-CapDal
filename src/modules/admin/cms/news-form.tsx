@@ -179,24 +179,28 @@ const NewsForm = ({
             />
           </div>
 
-          <div className="flex items-center justify-between gap-4 py-4">
-            <AdminButton
-              variant="dark-outline"
-              className="w-fit"
-              onClick={() => handleSubmit({ ...getValues(), isActive: false })}
-            >
-              {"Save Draft"}
-            </AdminButton>
-            <AdminButton
-              variant="primary"
-              type="submit"
-              className="w-fit"
-              disabled={isSubmitting}
-              loading={isSubmitting}
-            >
-              {"Submit"}
-            </AdminButton>
-          </div>
+          {!disabled && (
+            <div className="flex items-center justify-between gap-4 py-4">
+              <AdminButton
+                variant="dark-outline"
+                className="w-fit"
+                onClick={() =>
+                  handleSubmit({ ...getValues(), isActive: false })
+                }
+              >
+                {"Save Draft"}
+              </AdminButton>
+              <AdminButton
+                variant="primary"
+                type="submit"
+                className="w-fit"
+                disabled={isSubmitting}
+                loading={isSubmitting}
+              >
+                {"Submit"}
+              </AdminButton>
+            </div>
+          )}
         </form>
       </Form>
     </div>

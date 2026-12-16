@@ -34,6 +34,7 @@ export type SelectFieldProps<TFieldValues extends FieldValues> =
     // required?: boolean;
     // disabled?: boolean;
     // className?: string;
+    multiple?: boolean;
   };
 
 function SelectField<TFieldValues extends FieldValues>({
@@ -46,12 +47,14 @@ function SelectField<TFieldValues extends FieldValues>({
   required,
   disabled,
   className,
+  multiple,
 }: SelectFieldProps<TFieldValues>) {
   return (
     <Controller
       control={control}
       name={name}
       render={({ field, fieldState }) => (
+        // TODO: implement multiple select
         <Field
           data-invalid={fieldState.error ? true : undefined}
           data-disabled={disabled ? true : undefined}

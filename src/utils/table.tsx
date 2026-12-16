@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { ReactNode, useMemo } from "react";
 import { FaCheck, FaTimes } from "react-icons/fa";
-import { TableAction } from "../containers/mtforms_ts";
+import { TableAction } from "@/components/sp/shared/Table";
 import { FixedLengthArray } from "@/types/default";
 import { truncateText } from "./text";
 import { formatDateToLocale } from "./date";

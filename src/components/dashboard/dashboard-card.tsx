@@ -6,7 +6,7 @@ import React from "react";
 type DashboardCardProps = {
   title: string;
   value: string;
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
   onclick?: () => void;
   isActive?: boolean;
 };

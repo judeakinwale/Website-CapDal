@@ -1,0 +1,159 @@
+"use client";
+
+import { useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useIsMutating } from "@tanstack/react-query";
+import { z } from "zod";
+import { cn } from "cn";
+
+import { useCreateItem, useUpdateItem } from "@/hooks";
+import { SocialLink } from "@/types/links";
+import {
+  optionalBoolean,
+  optionalNumber,
+  requiredString,
+} from "@/utils/form";
+import { confirmAction, errorAlert } from "@/utils/alert";
+import { logError } from "@/utils/fetch";
+import { Form } from "@/components/ui/form";
+import { InputField } from "@/components/form/form-fields";
+import { AdminButton } from "@/components/common/admin-button";
+
+const formSchema = z.object({
+  title: requiredString("Title is required"),
+  href: requiredString("Href is required"),
+  order: optionalNumber,
+  isActive: optionalBoolean,
+});
+
+type FormType = z.infer<typeof formSchema>;
+
+type FormProps = {
+  relativePath?: string;
+  onSuccess?: () => void;
+  onError?: () => void;
+  existingData?: SocialLink;
+  disabled?: boolean;
+};
+
+const SocialLinkForm = ({
+  onSuccess,
+  onError,
+  existingData,
+  relativePath = "/social-link",
+  disabled = false,
+}: FormProps) => {
+  const isSubmitting = Boolean(useIsMutating());
+  const isEdit = Boolean(existingData?.id && !disabled);
+
+  const { mutateAsync: createAsync } = useCreateItem(relativePath, false);
+  const { mutateAsync: updateAsync } = useUpdateItem(
+    relativePath,
+    false,
+    false,
+  );
+
+  const form = useForm<FormType>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {},
+  });
+  const { getValues, reset } = form;
+
+  useEffect(() => {
+    reset((existingData ?? {}) as FormType);
+  }, [existingData, reset]);
+
+  const handleSubmit = (data: FormType): void => {
+    const isActiveValue = data.isActive !== false;
+    const popupText = isActiveValue
+      ? "Confirm Submission"
+      : "Confirm saving draft";
+
+    const saveDataToDB = async () => {
+      const res = await (isEdit ? updateAsync : createAsync)(data, {
+        onSuccess: () => {
+          onSuccess?.();
+        },
+        onError: (e) => {
+          onError?.();
+          errorAlert("Error saving social link: " + e);
+        },
+      }).catch(logError);
+
+      return res;
+    };
+
+    confirmAction({
+      title: "Confirmation",
+      text: popupText,
+      icon: "warning",
+      buttons: ["Cancel", "Proceed"],
+      dangerMode: true,
+    })
+      .then(async (proceed) => proceed && (await saveDataToDB()))
+      .catch((e) => logError(e, "Error saving social link"));
+  };
+
+  return (
+    <div>
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(handleSubmit)}
+          className="flex flex-col gap-8 p-4"
+        >
+          <div className={cn("w-full grid grid-cols-1 gap-4")}>
+            <InputField
+              control={form.control}
+              name="title"
+              label="Title (Icon Name)"
+              required
+              disabled={disabled}
+            />
+            <InputField
+              control={form.control}
+              name="href"
+              label="Href"
+              type="url"
+              required
+              disabled={disabled}
+            />
+            <InputField
+              control={form.control}
+              name="order"
+              label="Order"
+              type="number"
+              disabled={disabled}
+            />
+          </div>
+
+          {!disabled && (
+            <div className="flex items-center justify-between gap-4 py-4">
+              <AdminButton
+                type="button"
+                variant="dark-outline"
+                className="w-fit"
+                onClick={() =>
+                  handleSubmit({ ...getValues(), isActive: false })
+                }
+              >
+                {"Save Draft"}
+              </AdminButton>
+              <AdminButton
+                variant="primary"
+                type="submit"
+                className="w-fit"
+                disabled={isSubmitting}
+                loading={isSubmitting}
+              >
+                {"Submit"}
+              </AdminButton>
+            </div>
+          )}
+        </form>
+      </Form>
+    </div>
+  );
+};
+
+export default SocialLinkForm;

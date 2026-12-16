@@ -9,13 +9,7 @@ const ViewAllClient = () => {
   const cleanedSection = (Array.isArray(section) ? section[0] : section) || "";
   const data = cmsMapping[cleanedSection];
 
-  return (
-    <div>
-      ViewAll section details
-      {data}
-      <NewsTable />
-    </div>
-  );
+  return <div>{data || <NewsTable />}</div>;
 };
 
 export default ViewAllClient;

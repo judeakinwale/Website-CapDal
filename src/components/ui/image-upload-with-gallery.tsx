@@ -155,7 +155,7 @@ export function ImageUploadWithGallery({
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-lg font-semibold">Upload images</h3>
+              <h3 className="text-lg font-semibold">Upload image(s)</h3>
               <p className="text-muted-foreground text-sm">{placeholder}</p>
               <p className="text-muted-foreground text-xs">
                 PNG, JPG, GIF up to {formatBytes(maxSize)} each (max {maxFiles}{" "}

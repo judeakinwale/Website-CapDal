@@ -33,7 +33,7 @@ export const AdminButton: React.FC<AdminButtonProps> = ({
   const renderedBtn = (
     <Button
       className={cn(
-        "relative group min-h-12 h-fit flex items-center justify-center gap-2 flex-wrap px-6 py-2 text-sm font-bold uppercase tracking-normal border-2 cursor-pointer transition-all duration-300",
+        "relative group min-h-10 h-fit flex items-center justify-center gap-2 flex-wrap px-6 py-2 text-sm font-bold uppercase tracking-normal border-2 cursor-pointer transition-all duration-300",
         variant === "outline" &&
           "bg-transparent text-white border-white hover:bg-white hover:text-primary",
         variant === "dark" &&
@@ -55,7 +55,7 @@ export const AdminButton: React.FC<AdminButtonProps> = ({
       {variant === "slide" && (
         <div className="absolute top-0 left-0 w-0 h-full bg-black group-hover:w-full transition-all duration-500"></div>
       )}
-      <span className="z-10">
+      <span className="z-10 flex items-center gap-2">
         {loading ? <LoaderCircle className="animate-spin" /> : children}
       </span>
     </Button>
