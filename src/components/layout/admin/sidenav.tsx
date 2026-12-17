@@ -43,12 +43,25 @@ const AdminNavItem: React.FC<AdminNavItemProps> = ({
       key={path}
       href={path}
       className={cn(
-        "flex items-center gap-4 bg-secondary/10 px-8 py-2 rounded-none hover:bg-primary/90 hover:text-white/90 transition-all duration-300",
-        isActive && "bg-primary text-white",
+        "group flex items-center justify-between gap-4 bg-secondary/10 px-4 py-2 rounded-none shadow-2xs",
+        "hover:bg-primary/10 hover:text-primary hover:shadow-md hover:-translate-y-0.5 transition-all duration-300",
+        isActive && "bg-white text-primary border-s-4 border-primary shadow-md",
+        // isActive && "bg-primary text-white",
       )}
       onClick={onClick}
     >
-      {renderedIcon()} {label}
+      <div className="flex items-center gap-4">
+        {renderedIcon()} {label}
+      </div>
+      {/* Expanding right indicator pill */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "relative z-10 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary-alt/25 transition-all duration-300 group-hover:w-4 group-hover:bg-primary",
+          // isActive && "w-4 bg-white",
+          isActive && "w-4 bg-primary",
+        )}
+      />
     </Link>
   );
 };
@@ -84,14 +97,15 @@ const SideNav = () => {
       onWheel={(e) => e.stopPropagation()}
       onTouchMove={(e) => e.stopPropagation()}
     >
-      <div className="h-full flex flex-col items-center justify-between gap-12">
-        <div className="w-3/4 flex items-center justify-center bg-primary p-4 px-8 rounded-none">
+      <div className="h-full flex flex-col items-center justify-between gap-16">
+        <div className="w-3/4 flex items-center justify-center gap-8 px-4 rounded-none">
           <Image
-            src="/images/logo-capdal.png"
+            src="/images/logo-capdal-alt.png"
             alt="Logo"
-            width={200}
+            width={50}
             height={50}
           />
+          <h3 className="text-xl font-bold text-secondary-alt">Admin</h3>
         </div>
 
         <div className="w-3/4 h-full">
@@ -102,7 +116,7 @@ const SideNav = () => {
           </nav>
         </div>
 
-        <div className="w-3/4">
+        <div className="w-3/4 py-4">
           <AdminNavItem {...logoutLink} onClick={logout} />
         </div>
       </div>

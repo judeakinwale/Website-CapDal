@@ -62,6 +62,7 @@ const LoginForm = ({ disabled = false }: FormProps) => {
               control={form.control}
               name="password"
               label="Password"
+              type="password"
               required
               disabled={disabled}
             />

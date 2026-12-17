@@ -26,13 +26,13 @@ const Login = () => {
         >
           <h3 className="text-2xl font-semibold p-4">Admin Login</h3>
           <LoginForm />
-          <div className="text-center text-xs text-secondary-alt/50">
+          {/* <div className="text-center text-xs text-secondary-alt/50">
             Don't have an account?{" "}
             <Link href="/admin/register" className="text-secondary-alt/80">
               Register here
             </Link>{" "}
             instead.
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

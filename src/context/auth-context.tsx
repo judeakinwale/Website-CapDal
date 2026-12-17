@@ -17,6 +17,7 @@ import { useRouter } from "next/navigation";
 
 interface AuthContextProps {
   isAuthenticated: boolean;
+  isCheckingAuth?: boolean;
   user?: User;
   login: (payload: LoginPayload) => void;
   register: (payload: RegisterPayload) => void;
@@ -26,6 +27,7 @@ interface AuthContextProps {
 
 const AuthContext = React.createContext<AuthContextProps>({
   isAuthenticated: false,
+  isCheckingAuth: false,
   user: undefined,
   login: () => {},
   register: () => {},
@@ -40,7 +42,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   const storage = getLocalStorage();
   const storedUser = tryParse<User>(storage?.getItem("user") as string);
 
-  const { data: me = storedUser, refetch } = useGetItem<User>("/auth/me");
+  const {
+    data: me = storedUser,
+    refetch,
+    isFetching,
+  } = useGetItem<User>("/auth/me");
 
   const [isAuthenticated, setIsAuthenticated] = React.useState(false);
   const [user, setUser] = React.useState<User | undefined>(me);
@@ -123,13 +129,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
   useEffect(() => {
     if (!me) return;
-    setUser(me);
+
+    if (user && user.id !== me.id) setUser(me);
+    if (!isAuthenticated) setIsAuthenticated(true);
   }, [me]);
 
   return (
     <AuthContext.Provider
       value={{
         isAuthenticated,
+        isCheckingAuth: isFetching,
         user,
         login,
         register,

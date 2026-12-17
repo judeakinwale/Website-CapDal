@@ -25,7 +25,7 @@ const Register = () => {
           onTouchMove={(e) => e.stopPropagation()}
         >
           <h3 className="text-2xl font-semibold p-4">Admin Register</h3>
-          <RegisterForm />
+          {/* <RegisterForm /> */}
           <div className="text-center text-xs text-secondary-alt/50">
             Already have an account?{" "}
             <Link href="/admin" className="text-secondary-alt/80">

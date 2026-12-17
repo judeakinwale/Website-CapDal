@@ -94,7 +94,7 @@ export const timelineColumns: TableColumn[] = [
 export const projectCategoryColumns: TableColumn[] = [
   makeBooleanColumn("Is Active", "isActive", booleanIcons),
   makeTextColumn("Title", "title"),
-  makeTextColumn("Value", "value"),
+  // makeTextColumn("Value", "value"),
   makeTextColumn("Order", "order"),
   makeDateColumn("Created", "createdAt"),
   makeDateColumn("Updated", "updatedAt"),
@@ -139,7 +139,7 @@ export const sectionColumns: TableColumn[] = [
 export const newsTagColumns: TableColumn[] = [
   makeBooleanColumn("Is Active", "isActive", booleanIcons),
   makeTextColumn("Title", "title"),
-  makeTextColumn("Value", "value"),
+  // makeTextColumn("Value", "value"),
   makeTextColumn("Order", "order"),
   makeDateColumn("Created", "createdAt"),
   makeDateColumn("Updated", "updatedAt"),
@@ -148,7 +148,7 @@ export const newsTagColumns: TableColumn[] = [
 export const newsCategoryColumns: TableColumn[] = [
   makeBooleanColumn("Is Active", "isActive", booleanIcons),
   makeTextColumn("Title", "title"),
-  makeTextColumn("Value", "value"),
+  // makeTextColumn("Value", "value"),
   makeTextColumn("Order", "order"),
   makeDateColumn("Created", "createdAt"),
   makeDateColumn("Updated", "updatedAt"),

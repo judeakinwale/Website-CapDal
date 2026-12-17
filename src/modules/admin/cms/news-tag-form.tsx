@@ -111,12 +111,12 @@ const NewsTagForm = ({
               required
               disabled={disabled}
             />
-            <InputField
+            {/* <InputField
               control={form.control}
               name="value"
               label="Value"
               disabled={disabled}
-            />
+            /> */}
             <InputField
               control={form.control}
               name="order"
