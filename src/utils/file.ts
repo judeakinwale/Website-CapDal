@@ -3,6 +3,35 @@ import { DefaultImage } from "@/types/default";
 import { upload } from "@vercel/blob/client";
 
 // -----
+export function getMimetypeFromFileUrl(fileUrl: string): string {
+  const extension = fileUrl?.split(".").pop() || "";
+  switch (extension) {
+    case "jpg":
+    case "jpeg":
+      return "image/jpeg";
+    case "png":
+      return "image/png";
+    case "gif":
+      return "image/gif";
+    case "webp":
+      return "image/webp";
+    case "svg":
+      return "image/svg+xml";
+    case "pdf":
+      return "application/pdf";
+    case "doc":
+      return "application/msword";
+    case "docx":
+      return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+    case "xls":
+      return "application/vnd.ms-excel";
+    case "xlsx":
+      return "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    default:
+      return "application/octet-stream";
+  }
+}
+
 export function ImagesToFileWithPreviewArr<
   T extends DefaultImage = DefaultImage,
 >(images: T[]): FileWithPreview[] {
@@ -22,7 +51,7 @@ export function ImagesToFileMetadataArr<T extends DefaultImage = DefaultImage>(
     id: image.title + String(i + 1),
     name: image.title || `image-${i + 1}`,
     size: image.size || 0,
-    type: image.mimeType || "application/octet-stream",
+    type: image.mimeType || getMimetypeFromFileUrl(image.url),
     url: image.url,
   }));
 }

@@ -20,12 +20,14 @@ type TableProps = {
   relativePath?: string;
   columns?: TableColumn[];
   showFilters?: boolean;
+  simpleView?: boolean;
 };
 
 const InquiryTable = ({
   relativePath = "/inquiry",
   columns = inquiryColumns,
   showFilters = true,
+  simpleView = false,
 }: TableProps) => {
   const [filteredItems, setFilteredItems] = useState<Inquiry[]>([]);
   const [showForm, setShowForm] = useState(false);
@@ -58,7 +60,7 @@ const InquiryTable = ({
           setSelectedItem(rowData);
         },
         index: 2,
-        hidden: () => false,
+        hidden: () => simpleView || false,
       },
       Delete: {
         onClick: async (rowData: Inquiry) => {
@@ -71,7 +73,7 @@ const InquiryTable = ({
           }
         },
         index: 3,
-        hidden: () => false,
+        hidden: () => simpleView || false,
       },
     }),
     [deleteAsync, reset],
@@ -107,12 +109,13 @@ const InquiryTable = ({
   return (
     <div>
       <div className="flex flex-col gap-4 bg-white p-8 animate-slide-up">
-        <div className="flex items-center justify-end gap-8">
-          <AdminButton variant="primary" onClick={openForm}>
-            Create
-          </AdminButton>
-        </div>
-
+        {!simpleView && (
+          <div className="flex items-center justify-end gap-8">
+            <AdminButton variant="primary" onClick={openForm}>
+              Create
+            </AdminButton>
+          </div>
+        )}
         {showFilters && (
           <Filter items={data} setFilteredItems={setFilteredItems} />
         )}

@@ -62,7 +62,7 @@ function ImageUploadField<TFieldValues extends FieldValues>({
             ? ImagesToFileMetadataArr(field.value)
             : field.value || undefined;
           // console.log(`[image-upload-field - ImageUploadField] - files`);
-          // console.log({ files, value: field.value });
+          console.log({ files, value: field.value });
 
           function handleFileChange(files: FileWithPreview[]) {
             // const items = FileWithPreviewArrToImages(files);

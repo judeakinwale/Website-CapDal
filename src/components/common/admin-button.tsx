@@ -11,6 +11,8 @@ export interface AdminButtonProps extends React.ComponentProps<"button"> {
     | "outline"
     | "dark"
     | "dark-outline"
+    | "secondary"
+    | "secondary-outline"
     | "primary"
     | "primary-outline"
     | "slide";
@@ -37,15 +39,21 @@ export const AdminButton: React.FC<AdminButtonProps> = ({
         variant === "outline" &&
           "bg-transparent text-white border-white hover:bg-white hover:text-primary",
         variant === "dark" &&
-          "bg-black text-white border-black hover:bg-white hover:text-primary hover:border-white",
+          "bg-black text-white border-black hover:bg-white hover:text-primary hover:border-primary",
         variant === "dark-outline" &&
           "bg-transparent text-black border-black hover:bg-black hover:text-white",
+        variant === "secondary" &&
+          "bg-secondary-alt text-white border-secondary-alt hover:bg-white hover:text-primary hover:border-primary",
+        variant === "secondary-outline" &&
+          "bg-transparent text-secondary-alt border-secondary-alt hover:bg-secondary-alt hover:text-white",
         variant === "primary" &&
-          "bg-primary text-white hover:bg-black hover:text-white",
+          "bg-primary text-white border-primary hover:bg-black hover:text-white hover:border-black",
         variant === "primary-outline" &&
           "bg-transparent text-primary border-primary hover:bg-primary hover:text-white",
         variant === "slide" && "bg-primary text-white",
         className,
+        props.disabled &&
+          "bg-secondary-alt! opacity-50! border-secondary-alt! cursor-not-allowed",
       )}
       onClick={onClick}
       type={type}

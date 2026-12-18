@@ -5,8 +5,8 @@ export const tryParse = <T>(
   if (!value) return defaultValue;
   try {
     return JSON.parse(value) as T;
-  } catch (error) {
-    console.error(`Error parsing JSON: ${error}`);
+  } catch (error: any) {
+    console.error(`Error parsing JSON: ${error?.message}`);
     return defaultValue;
   }
 };

@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { LoaderCircle } from "lucide-react";
 import React from "react";
 
 type DashboardCardProps = {
@@ -9,6 +10,7 @@ type DashboardCardProps = {
   icon?: React.ReactNode;
   onclick?: () => void;
   isActive?: boolean;
+  loading?: boolean;
 };
 
 const DashboardCard: React.FC<DashboardCardProps> = ({
@@ -17,6 +19,7 @@ const DashboardCard: React.FC<DashboardCardProps> = ({
   icon,
   onclick,
   isActive = false,
+  loading = false,
 }) => {
   return (
     <div
@@ -53,7 +56,7 @@ const DashboardCard: React.FC<DashboardCardProps> = ({
       {/* Footer: metric value + expanding accent bar */}
       <div className="relative z-10 flex items-end justify-between gap-2 pt-1 border-t border-secondary-alt/10">
         <p className="text-3xl font-bold tracking-tight tabular-nums text-secondary-alt">
-          {value}
+          {loading ? <LoaderCircle className="animate-spin" /> : value}
         </p>
         <span
           aria-hidden="true"

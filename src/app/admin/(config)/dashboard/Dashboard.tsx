@@ -2,6 +2,7 @@
 
 import DashboardCard from "@/components/dashboard/dashboard-card";
 import { useGetItems } from "@/hooks";
+import InquiryTable from "@/modules/admin/cms/inquiry-table";
 import Link from "next/link";
 import { BsGrid3X3Gap } from "react-icons/bs";
 
@@ -57,16 +58,22 @@ const DashboardClient = () => {
   ];
 
   return (
-    <div className="grid grid-cols-3 gap-8 bg-white p-8">
+    <div className="grid grid-cols-4 gap-8 bg-white p-8">
       {cmsSections.map((section) => (
         <Link key={section.label} href={`/admin/cms${section.path}`}>
           <DashboardCard
             icon={<BsGrid3X3Gap />}
             title={section.label}
             value={String(section.data?.data?.length ?? 0)}
+            loading={section.data?.isLoading}
           />
         </Link>
       ))}
+
+      <div className="col-span-4">
+        <h4 className="p-8 text-xl font-bold">Inquiries</h4>
+        <InquiryTable relativePath={"/inquiry"} simpleView={true} />
+      </div>
     </div>
   );
 };

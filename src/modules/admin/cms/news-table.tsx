@@ -175,6 +175,15 @@ const NewsTable = ({
           actions={actions}
           reverseAction={true}
           actionsStyle="icons"
+          // filter={
+          //   showFilters && (
+          //     <Filter
+          //       items={data}
+          //       extraFilters={extraFilters}
+          //       setFilteredItems={setFilteredItems}
+          //     />
+          //   )
+          // }
         />
       </div>
 

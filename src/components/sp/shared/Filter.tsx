@@ -18,8 +18,10 @@ export interface TableFilter {
   [key: string]: string | undefined; // ? convert all data to strings for comparison
 }
 
-const filterSelectClass =
-  "appearance-none bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 pr-8 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all duration-200 hover:border-primary/50 cursor-pointer";
+const filterSelectClass = cn(
+  "appearance-none bg-white border border-gray-200 text-gray-700 text-sm px-3 py-2 pr-8 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all duration-200 hover:border-primary/50 cursor-pointer",
+  "rounded-sm", // rounded-lg
+);
 
 const isValidFilterValue = (value: unknown): boolean => {
   if (value === undefined || value === null) return false;
@@ -154,7 +156,8 @@ const FilterInput: React.FC<FilterInputProps> = ({
             onFilterChange(name, value)
           }
           className={cn(
-            "w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all duration-200 hover:border-primary/50",
+            "w-full px-3 py-2 text-sm border border-gray-200 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all duration-200 hover:border-primary/50",
+            "rounded-sm", // rounded-lg
             inputClassName,
           )}
         />
@@ -317,7 +320,10 @@ const Filter = <T extends Partial<DefaultItem>>({
 
   return (
     <div
-      className="flex flex-wrap items-center gap-3 border border-gray-100 rounded-2xl px-2 py-1 shadow-sm"
+      className={cn(
+        "flex flex-wrap items-center gap-3 border border-gray-100 px-2 py-1 shadow-sm",
+        "rounded-sm", // rounded-2xl
+      )}
       style={{ animation: "fadeSlideIn 0.45s ease both" }}
     >
       {/* Search */}
@@ -390,7 +396,10 @@ const Filter = <T extends Partial<DefaultItem>>({
         {hasActiveFilters && (
           <button
             onClick={resetFilters}
-            className="flex items-center gap-1.5 text-xs text-primary border border-primary/40 rounded-full px-3 py-1.5 hover:bg-primary hover:text-white transition-all duration-200"
+            className={cn(
+              "flex items-center gap-1.5 text-xs text-primary border border-primary/40 px-3 py-1.5 hover:bg-primary hover:text-white transition-all duration-200",
+              "rounded-sm", // rounded-full
+            )}
             style={{ animation: "fadeSlideIn 0.2s ease both" }}
           >
             <BsXCircle size={12} />

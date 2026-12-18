@@ -11,6 +11,7 @@ declare module "jspdf" {
 }
 import { FaEllipsisH } from "react-icons/fa";
 import { ColumnConfig, exportToExcel } from "../utils/excel";
+import { AdminButton } from "@/components/common/admin-button";
 
 export interface TableAction {
   label: string;
@@ -46,6 +47,7 @@ export interface CustomTableProps {
   exportBtns?: boolean;
   displaySearch?: boolean;
   extraFilters?: boolean;
+  filter?: React.ReactNode;
   excelColumnConfig?: ColumnConfig[];
   excelSheetName?: string;
 }
@@ -69,8 +71,9 @@ export interface CustomTableProps {
  * @param {string} [props.filename='download'] - Default filename for exports
  * @param {boolean} [props.reverseAction=false] - Whether to show actions column on left side
  * @param {boolean} [props.exportBtns=true] - Whether to show export buttons
- * @param {boolean} [props.displaySearch=true] - Whether to show search input
+ * @param {boolean} [props.displaySearch=false] - Whether to show search input
  * @param {boolean} [props.extraFilters=false] - enables or disables status filtering
+ * @param {React.ReactNode} [props.filter = <></>] - rendered filter component
  *
  *
  * @returns {JSX.Element} A table component with pagination, filtering, and export capabilities
@@ -110,8 +113,9 @@ const CustomTable: React.FC<CustomTableProps> = ({
   reverseAction = false,
   actionsStyle = "dropdown",
   exportBtns = true,
-  displaySearch = true,
-  extraFilters = false,
+  displaySearch = false,
+  // extraFilters = false,
+  filter, // TODO: integrate this properly into this or use the shadcn table instead
   excelColumnConfig,
   excelSheetName = "Sheet1",
 }) => {
@@ -378,35 +382,54 @@ const CustomTable: React.FC<CustomTableProps> = ({
   };
 
   return (
-    <div className="w-full flex flex-col">
-      <div
-        style={{
-          textAlign: "center",
-          fontSize: "1.2rem",
-          fontWeight: "600",
-        }}
-      >
-        {title}
-      </div>
-      <div className="w-full flex justify-end items-center py-4">
-        {displaySearch && (
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={handleSearchChange}
-            placeholder="Search"
-            style={{
-              padding: "8px",
-              border: "none",
-              borderRadius: "4px",
-              boxShadow: "0 1px 3px rgba(0, 0, 0, 0.12)",
-              marginRight: "20px",
-            }}
-          />
-        )}
-        {exportBtns && (
-          <>
-            <button
+    <div className="w-full flex flex-col gap-4">
+      {title && (
+        <div
+          style={{
+            textAlign: "center",
+            fontSize: "1.2rem",
+            fontWeight: "600",
+          }}
+        >
+          {title}
+        </div>
+      )}
+      {(displaySearch || exportBtns) && (
+        <div className="w-full flex justify-end items-center">
+          {displaySearch && (
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={handleSearchChange}
+              placeholder="Search"
+              style={{
+                padding: "8px",
+                border: "none",
+                borderRadius: "4px",
+                boxShadow: "0 1px 3px rgba(0, 0, 0, 0.12)",
+                marginRight: "20px",
+              }}
+            />
+          )}
+          {exportBtns && (
+            <>
+              <div className="flex items-center gap-4">
+                <AdminButton
+                  variant="secondary-outline"
+                  className="capitalize"
+                  onClick={downloadPDF}
+                >
+                  Export PDF
+                </AdminButton>
+                <AdminButton
+                  variant="secondary"
+                  className="capitalize"
+                  onClick={handleExcelExport}
+                >
+                  Export Excel
+                </AdminButton>
+              </div>
+              {/* <button
               type="button"
               onClick={downloadPDF}
               style={{
@@ -422,8 +445,8 @@ const CustomTable: React.FC<CustomTableProps> = ({
               }}
             >
               Download as PDF
-            </button>
-            {/* <button
+            </button> */}
+              {/* <button
               type="button"
               onClick={downloadCSV}
               style={{
@@ -440,7 +463,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
             >
               Download as CSV
             </button> */}
-            <button
+              {/* <button
               type="button"
               onClick={handleExcelExport}
               style={{
@@ -456,10 +479,14 @@ const CustomTable: React.FC<CustomTableProps> = ({
               }}
             >
               Download as Excel
-            </button>
-          </>
-        )}
-      </div>
+            </button> */}
+            </>
+          )}
+        </div>
+      )}
+
+      {filter && <div className="w-full">{filter}</div>}
+
       <div className="w-full flex flex-col overflow-x-auto overflow-y-auto">
         <table
           className="w-full border-collapse"
@@ -616,7 +643,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
         </table>
       </div>
 
-      <div className="w-full flex justify-end items-center py-4">
+      <div className="w-full flex justify-end items-center gap-4 py-4">
         <select
           style={{
             padding: "8px",
@@ -640,7 +667,14 @@ const CustomTable: React.FC<CustomTableProps> = ({
           <option value="50">50 Rows</option>
           <option value="100">100 Rows</option>
         </select>
-        <button
+        <AdminButton
+          variant="secondary"
+          onClick={() => handlePageChange(currentPage - 1)}
+          disabled={currentPage === 1}
+        >
+          Previous
+        </AdminButton>
+        {/* <button
           type="button"
           disabled={currentPage === 1}
           onClick={() => handlePageChange(currentPage - 1)}
@@ -657,7 +691,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
           }}
         >
           Previous
-        </button>
+        </button> */}
         <span style={{ fontWeight: "bold", fontSize: 10 }}>
           {" "}
           {itemsPerPage * currentPage - itemsPerPage + 1} -{" "}
@@ -668,7 +702,14 @@ const CustomTable: React.FC<CustomTableProps> = ({
         </span>
 
         {/* <span style={{ fontWeight: "bold" }}>{totalPages}</span> */}
-        <button
+        <AdminButton
+          variant="primary"
+          onClick={() => handlePageChange(currentPage + 1)}
+          disabled={currentPage === totalPages || totalPages === 0}
+        >
+          Next
+        </AdminButton>
+        {/* <button
           type="button"
           disabled={currentPage === totalPages || totalPages === 0}
           onClick={() => handlePageChange(currentPage + 1)}
@@ -688,7 +729,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
           }}
         >
           Next
-        </button>
+        </button> */}
       </div>
     </div>
   );
