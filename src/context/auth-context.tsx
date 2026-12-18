@@ -128,11 +128,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   useEffect(() => {
-    if (!me) return;
+    if (!me && !isFetching) {
+      setIsAuthenticated(false);
+      return;
+    }
 
     if (user && user.id !== me.id) setUser(me);
     if (!isAuthenticated) setIsAuthenticated(true);
-  }, [me]);
+  }, [me, isFetching]);
 
   return (
     <AuthContext.Provider

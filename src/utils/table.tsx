@@ -153,14 +153,30 @@ export const makeJSONColumn = (title: string, field: string): TableColumn => ({
   },
 });
 
-export const makeImageColumn = (title: string, field: string): TableColumn => ({
+export const makeImageColumn = (
+  title: string,
+  field: string,
+  isJSON?: boolean,
+  multiple?: boolean,
+): TableColumn => ({
   title,
   field,
   render: (rowData) => {
-    const imgUrls = tryParse<string[]>(rowData?.[field], [
-      rowData?.[field],
-    ]).filter(Boolean);
-    return imgUrls?.map((url) => (
+    const value = rowData?.[field];
+    if (!value) return "";
+
+    if (typeof value !== "string") return value.length;
+
+    let imgUrls: string[] = [];
+    if (multiple && isJSON) {
+      imgUrls = tryParse<string[]>(value, []).filter(Boolean);
+    } else if (multiple) {
+      imgUrls = value.split(",").map((url: any) => url.trim());
+    } else {
+      imgUrls = [value];
+    }
+
+    return imgUrls?.map((url: string) => (
       <img
         key={url}
         src={url}

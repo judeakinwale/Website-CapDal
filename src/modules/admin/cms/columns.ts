@@ -208,14 +208,14 @@ export const statColumns: TableColumn[] = [
 ];
 
 export const inquiryColumns: TableColumn[] = [
-  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
+  // makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeTextColumn("Name", "name"),
   makeTextColumn("Email", "email"),
   makeTextColumn("Phone", "phone"),
   makeTextColumn("Subject", "subject"),
   makeTextColumn("Message", "message"),
   makeDateColumn("Created", "createdAt"),
-  makeDateColumn("Updated", "updatedAt"),
+  // makeDateColumn("Updated", "updatedAt"),
 ];
 
 export const serviceColumns: TableColumn[] = [
