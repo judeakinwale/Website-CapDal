@@ -130,7 +130,7 @@ const Header = () => {
 
   const navRef = React.useRef<HTMLDivElement | null>(null);
 
-  const { data: links = defaultNavLinks } = useGetItems<NavLink>("/navlink");
+  const { data: links = defaultNavLinks } = useGetItems<NavLink>("/nav-link");
   const { data: sections = defaultSections } = useGetItems<Section>("/section");
 
   const [hasScrolled, sethasScrolled] = React.useState(false);
@@ -180,15 +180,18 @@ const Header = () => {
               "flex cursor-pointer",
               mobileNavOpen ? "w-full justify-center" : "",
             )}
-            content={l.subLinks?.map((sl) => (
-              <NavLinkContentItem
-                key={sl.href + sl.title}
-                title={sl.title}
-                href={sl.href as string}
-              >
-                {sl.description}
-              </NavLinkContentItem>
-            ))}
+            content={
+              l.subLinks?.length &&
+              l.subLinks?.map((sl) => (
+                <NavLinkContentItem
+                  key={sl.href + sl.title}
+                  title={sl.title}
+                  href={sl.href as string}
+                >
+                  {sl.description}
+                </NavLinkContentItem>
+              ))
+            }
             contentDisplay={NavLinkContentDisplay.grid}
           />
         ))}

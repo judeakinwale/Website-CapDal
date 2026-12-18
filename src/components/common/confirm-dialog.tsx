@@ -54,6 +54,7 @@ export const ConfirmDialog: React.FC = () => {
   const [current, setCurrent] = useState<ConfirmDialogRequest | null>(null);
   const queueRef = useRef<ConfirmDialogRequest[]>([]);
   const currentRef = useRef<ConfirmDialogRequest | null>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
 
   const showNext = useCallback(() => {
     const next = queueRef.current.shift() ?? null;
@@ -100,6 +101,19 @@ export const ConfirmDialog: React.FC = () => {
     };
   }, []);
 
+  useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (!modalRef.current?.contains(e.target as Node)) {
+        settle(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+    };
+  }, []);
+
   const options = current?.options;
   const iconConfig = ICON_CONFIG[options?.icon ?? "warning"];
   const IconComponent = iconConfig.Icon;
@@ -124,9 +138,11 @@ export const ConfirmDialog: React.FC = () => {
         }
       }}
     >
-      <AlertDialogContent className={options?.className}>
-        <AlertDialogHeader>
-          <AlertDialogMedia className={cn(iconConfig.mediaClassName)}>
+      <AlertDialogContent ref={modalRef} className={options?.className}>
+        <AlertDialogHeader className="flex! flex-col items-center justify-center gap-2 ">
+          <AlertDialogMedia
+            className={cn("w-fit p-2", iconConfig.mediaClassName)}
+          >
             <IconComponent />
           </AlertDialogMedia>
           <AlertDialogTitle>{options?.title}</AlertDialogTitle>

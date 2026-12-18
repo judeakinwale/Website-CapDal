@@ -38,7 +38,7 @@ const ContactClient = () => {
   const { data: socialLinks = defaultSocialLinks } =
     useGetItems<DefaultLinkItem>("/social");
   const { data: contactInfo = defaultContactInfo } =
-    useGetItems<ContactInfo>("/contact");
+    useGetItems<ContactInfo>("/contact-info");
 
   const {
     mutateAsync: createInquiry,
@@ -218,7 +218,7 @@ const ContactClient = () => {
                           {"Address"}
                         </div>
                         <div className="flex flex-col gap-2 text-white/80">
-                          {groupedContactInfo.address.map((a) => (
+                          {groupedContactInfo.Address?.map((a) => (
                             <Link
                               key={a.title}
                               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.title)}`}
@@ -241,7 +241,7 @@ const ContactClient = () => {
                           {"Phone"}
                         </div>
                         <div className="flex flex-col gap-2 text-white/80">
-                          {groupedContactInfo.phone.map((p) => (
+                          {groupedContactInfo.Phone?.map((p) => (
                             <Link
                               key={p.title}
                               href={`tel:${p.title}`}
@@ -264,7 +264,7 @@ const ContactClient = () => {
                           {"Email"}
                         </div>
                         <div className="flex flex-col gap-2 text-white/80">
-                          {groupedContactInfo.email.map((e) => (
+                          {groupedContactInfo.Email?.map((e) => (
                             <Link
                               key={e.title}
                               href={`mailto:${e.title}`}

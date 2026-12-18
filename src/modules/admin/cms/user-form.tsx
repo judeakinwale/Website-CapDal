@@ -49,7 +49,7 @@ const UserForm = ({
   const { mutateAsync: createAsync } = useCreateItem(relativePath, false);
   const { mutateAsync: updateAsync } = useUpdateItem(
     relativePath,
-    false,
+    undefined,
     false,
   );
 
@@ -83,6 +83,8 @@ const UserForm = ({
         Boolean,
       ),
     };
+
+    console.log({ data, payload });
 
     const saveDataToDB = async () => {
       const res = await (isEdit ? updateAsync : createAsync)(payload, {

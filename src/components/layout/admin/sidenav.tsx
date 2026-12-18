@@ -98,7 +98,7 @@ const SideNav = () => {
       onTouchMove={(e) => e.stopPropagation()}
     >
       <div className="h-full flex flex-col items-center justify-between gap-16">
-        <div className="w-3/4 flex items-center justify-center gap-8 px-4 rounded-none">
+        <div className="w-3/4 flex items-center justify-start gap-8 px-0 rounded-none">
           <Image
             src="/images/logo-capdal-alt.png"
             alt="Logo"

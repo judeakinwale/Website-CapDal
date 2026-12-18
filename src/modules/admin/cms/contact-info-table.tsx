@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Filter, { FilterField } from "@/components/sp/shared/Filter";
 import CustomTable, {
   CustomTableProps,
@@ -15,6 +15,7 @@ import { contactInfoColumns } from "./columns";
 import CustomSheet from "@/components/common/custom-sheet";
 import { AdminButton } from "@/components/common/admin-button";
 import ContactInfoForm from "./contact-info-form";
+import { logError } from "@/utils/fetch";
 import { enumToOptions } from "./cms-form-helpers";
 
 type TableProps = {
@@ -37,7 +38,8 @@ const ContactInfoTable = ({
     undefined,
   );
 
-  const { data = defaultContactInfo } = useGetItems<ContactInfo>(relativePath);
+  const { data = defaultContactInfo, refetch } =
+    useGetItems<ContactInfo>(relativePath);
   const { mutateAsync: deleteAsync, reset } = useDeleteItem(
     relativePath,
     false,
@@ -98,6 +100,11 @@ const ContactInfoTable = ({
     [actionsConfig],
   );
 
+  useEffect(() => {
+    if (!data.length) return;
+    setFilteredItems(data);
+  }, [data]);
+
   const toggleForm = useCallback(() => {
     setShowForm((prev) => !prev);
   }, []);
@@ -112,6 +119,7 @@ const ContactInfoTable = ({
     setSelectedItem(undefined);
     setIsFormDisabled(false);
     setShowForm(false);
+    refetch().catch(logError);
   }, []);
 
   return (

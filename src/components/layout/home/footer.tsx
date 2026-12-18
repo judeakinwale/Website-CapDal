@@ -4,7 +4,7 @@ import { useGetItems } from "@/lib/reactQuery/api";
 import {
   defaultCertificates,
   defaultContactInfo,
-  defaultFooterNavLinks,
+  defaultFooterLinks,
   defaultNavLinks,
   defaultProjectCategories,
   defaultSections,
@@ -13,7 +13,7 @@ import {
 import { ContactInfo, ContactInfoType } from "@/types/contact";
 import { DefaultItem, DefaultLinkItem } from "@/types/default";
 import { Certificate } from "@/types/certificate";
-import { NavLink } from "@/types/links";
+import { FooterLink, NavLink } from "@/types/links";
 import { useIsFetching } from "@tanstack/react-query";
 import { ArrowRight, Briefcase, Earth, WholeWord } from "lucide-react";
 import * as FaIcons from "react-icons/fa";
@@ -65,12 +65,12 @@ const Footer = () => {
   const { data: categories = defaultProjectCategories } =
     useGetItems<DefaultItem>("/project-category");
 
-  const { data: footerNavLinks = defaultFooterNavLinks } =
-    useGetItems<NavLink>("/navlink/footer");
+  const { data: footerNavLinks = defaultFooterLinks } =
+    useGetItems<FooterLink>("/footer-link");
   const { data: socialLinks = defaultSocialLinks } =
     useGetItems<DefaultLinkItem>("/social");
   const { data: contactInfo = defaultContactInfo } =
-    useGetItems<ContactInfo>("/contact");
+    useGetItems<ContactInfo>("/contact-info");
   const { data: certificates = defaultCertificates } =
     useGetItems<Certificate>("/certificate");
 
@@ -82,6 +82,8 @@ const Footer = () => {
     },
     {} as Record<ContactInfoType, ContactInfo[]>,
   );
+
+  console.log({ groupedContactInfo });
 
   const footerSection =
     sections.find((s) => s.section === SiteSections.FOOTER) || ({} as Section);
@@ -118,7 +120,7 @@ const Footer = () => {
                   href={s.href}
                   className="w-10 h-10 shrink-0 flex justify-center items-center rounded-full border border-white/20 hover:bg-white/10 hover:text-white transition-all"
                 >
-                  <Icon name={s.title} />
+                  <Icon name={s.title || "FaGrid"} />
                 </Link>
               ))}
             </div>
@@ -158,7 +160,7 @@ const Footer = () => {
               {categories?.map((c) => (
                 <FooterLinkItem
                   key={c.title}
-                  title={c.title}
+                  title={c.title || "..."}
                   href={`/projects?category=${c.title}`}
                 />
               ))}
@@ -186,7 +188,7 @@ const Footer = () => {
             <FooterSectionHeader title="Contact" />
             <ul className="flex flex-col gap-2">
               <li>
-                {groupedContactInfo.address.map((a) => (
+                {groupedContactInfo.Address?.map((a) => (
                   <Link
                     key={a.title}
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.title)}`}
@@ -197,7 +199,7 @@ const Footer = () => {
                 ))}
               </li>
               <li>
-                {groupedContactInfo.phone.map((p) => (
+                {groupedContactInfo.Phone?.map((p) => (
                   <Link
                     key={p.title}
                     href={`tel:${p.title}`}
@@ -208,7 +210,7 @@ const Footer = () => {
                 ))}
               </li>
               <li>
-                {groupedContactInfo.email.map((e) => (
+                {groupedContactInfo.Email?.map((e) => (
                   <Link
                     key={e.title}
                     href={`mailto:${e.title}`}

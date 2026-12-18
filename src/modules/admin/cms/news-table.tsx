@@ -4,16 +4,21 @@ import CustomTable, {
   TableColumn,
 } from "@/components/sp/shared/Table";
 import { useDeleteItem, useGetItems } from "@/hooks";
-import { defaultNews, defaultNewsCategories } from "@/sample-data";
+import {
+  defaultNews,
+  defaultNewsCategories,
+  defaultNewsTags,
+} from "@/sample-data";
 import { News, NewsCategory, NewsTag } from "@/types/news";
 import { confirmDelete, errorAlert, successAlert } from "@/utils/alert";
 import { getOptionsFromItems } from "@/utils/data";
 import { getTableActions, TableActionConfig } from "@/utils/table";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { newsColumns } from "./columns";
 import CustomSheet from "@/components/common/custom-sheet";
 import { AdminButton } from "@/components/common/admin-button";
 import NewsForm from "./news-form";
+import { logError } from "@/utils/fetch";
 
 type FormProps = {
   relativePath?: string;
@@ -26,17 +31,21 @@ const NewsTable = ({
   columns = newsColumns,
   showFilters = true,
 }: FormProps) => {
-  const [filteredNews, setFilteredNews] = useState<News[]>([]);
+  const [filteredItems, setFilteredItems] = useState<News[]>([]);
 
   const [showForm, setShowForm] = useState(false);
   const [isFormDisbled, setIsFormDisbled] = useState(false);
   const [selectedNews, setSelectedNews] = useState<News | undefined>(undefined);
 
-  const { data = defaultNews, isFetching } = useGetItems<News>(relativePath);
+  const {
+    data = defaultNews,
+    isFetching,
+    refetch,
+  } = useGetItems<News>(relativePath);
   // -----
   const { data: categories = defaultNewsCategories } =
     useGetItems<NewsCategory>("/news-category");
-  const { data: tags = [] } = useGetItems<NewsTag>("/news-tag");
+  const { data: tags = defaultNewsTags } = useGetItems<NewsTag>("/news-tag");
   // -----
   const { mutateAsync: deleteAsync, reset } = useDeleteItem(
     relativePath,
@@ -117,6 +126,11 @@ const NewsTable = ({
     [actionsConfig],
   );
 
+  useEffect(() => {
+    if (!data.length) return;
+    setFilteredItems(data);
+  }, [data]);
+
   const toggleForm = useCallback(() => {
     setShowForm((prev) => !prev);
   }, []);
@@ -131,6 +145,7 @@ const NewsTable = ({
     setSelectedNews(undefined);
     setIsFormDisbled(false);
     setShowForm(false);
+    refetch().catch(logError);
   }, []);
 
   return (
@@ -146,14 +161,14 @@ const NewsTable = ({
           <Filter
             items={data}
             extraFilters={extraFilters}
-            setFilteredItems={setFilteredNews}
+            setFilteredItems={setFilteredItems}
           />
         )}
 
         {/* table */}
         <CustomTable
           columns={columns}
-          data={filteredNews}
+          data={filteredItems}
           // paperOrientation="landscape"
           // paperSize="a0"
           selectID="id"
@@ -174,6 +189,7 @@ const NewsTable = ({
               relativePath={relativePath}
               existingData={selectedNews}
               disabled={isFormDisbled}
+              onSuccess={closeForm}
             />
           </>
         }

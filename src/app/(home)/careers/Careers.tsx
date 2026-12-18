@@ -38,7 +38,7 @@ const CareersClient = () => {
   const { data: sections = defaultSections } = useGetItems<Section>("/section");
   const { data: roles = defaultRoles } = useGetItems<Role>("/role");
   const { data: contactInfo = defaultContactInfo } =
-    useGetItems<ContactInfo>("/contact");
+    useGetItems<ContactInfo>("/contact-info");
   const { data: roleDivisions = defaultRoleDivisions } =
     useGetItems<RoleDivision>("/role-division");
 
@@ -293,7 +293,7 @@ const CareersClient = () => {
 
               <SiteButton
                 variant="primary-outline"
-                href={crs?.links?.[0]?.url!}
+                href={crs?.links?.[0]?.url || "#"}
                 className="w-fit"
                 onClick={triggerRoleApplicationEmail}
               >
@@ -322,7 +322,7 @@ const CareersClient = () => {
             </h2>
             <p className="text-lg max-w-2xl">{ccs?.content}</p>
 
-            <SiteButton variant="dark" href={ccs?.links?.[0]?.url!}>
+            <SiteButton variant="dark" href={ccs?.links?.[0]?.url || "#"}>
               {ccs?.links?.[0]?.title}
             </SiteButton>
           </div>

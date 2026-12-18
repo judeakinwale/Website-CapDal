@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Filter from "@/components/sp/shared/Filter";
 import CustomTable, {
   CustomTableProps,
@@ -14,6 +14,8 @@ import { newsTagColumns } from "./columns";
 import CustomSheet from "@/components/common/custom-sheet";
 import { AdminButton } from "@/components/common/admin-button";
 import NewsTagForm from "./news-tag-form";
+import { logError } from "@/utils/fetch";
+import { defaultNewsTags } from "@/sample-data";
 
 type TableProps = {
   relativePath?: string;
@@ -33,7 +35,8 @@ const NewsTagTable = ({
     undefined,
   );
 
-  const { data = [] } = useGetItems<NewsTag>(relativePath);
+  const { data = defaultNewsTags, refetch } =
+    useGetItems<NewsTag>(relativePath);
   const { mutateAsync: deleteAsync, reset } = useDeleteItem(
     relativePath,
     false,
@@ -81,6 +84,16 @@ const NewsTagTable = ({
     [actionsConfig],
   );
 
+  useEffect(() => {
+    if (!data.length) return;
+    setFilteredItems(data);
+  }, [data]);
+
+  useEffect(() => {
+    if (!data.length) return;
+    setFilteredItems(data);
+  }, [data]);
+
   const toggleForm = useCallback(() => {
     setShowForm((prev) => !prev);
   }, []);
@@ -95,6 +108,11 @@ const NewsTagTable = ({
     setSelectedItem(undefined);
     setIsFormDisabled(false);
     setShowForm(false);
+    refetch()
+      .then((_) => {
+        console.log("Refetched Items successfully");
+      })
+      .catch(logError);
   }, []);
 
   return (

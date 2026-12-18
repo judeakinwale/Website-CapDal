@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Filter, { FilterField } from "@/components/sp/shared/Filter";
 import CustomTable, {
   CustomTableProps,
@@ -15,6 +15,7 @@ import { identityColumns } from "./columns";
 import CustomSheet from "@/components/common/custom-sheet";
 import { AdminButton } from "@/components/common/admin-button";
 import IdentityForm from "./identity-form";
+import { logError } from "@/utils/fetch";
 import { enumToOptions } from "./cms-form-helpers";
 
 type TableProps = {
@@ -37,7 +38,8 @@ const IdentityTable = ({
     undefined,
   );
 
-  const { data = defaultIdentity } = useGetItems<Identity>(relativePath);
+  const { data = defaultIdentity, refetch } =
+    useGetItems<Identity>(relativePath);
   const { mutateAsync: deleteAsync, reset } = useDeleteItem(
     relativePath,
     false,
@@ -98,6 +100,11 @@ const IdentityTable = ({
     [actionsConfig],
   );
 
+  useEffect(() => {
+    if (!data.length) return;
+    setFilteredItems(data);
+  }, [data]);
+
   const toggleForm = useCallback(() => {
     setShowForm((prev) => !prev);
   }, []);
@@ -112,6 +119,7 @@ const IdentityTable = ({
     setSelectedItem(undefined);
     setIsFormDisabled(false);
     setShowForm(false);
+    refetch().catch(logError);
   }, []);
 
   return (

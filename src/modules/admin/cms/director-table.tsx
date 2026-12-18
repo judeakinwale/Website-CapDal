@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Filter from "@/components/sp/shared/Filter";
 import CustomTable, {
   CustomTableProps,
@@ -15,6 +15,7 @@ import { directorColumns } from "./columns";
 import CustomSheet from "@/components/common/custom-sheet";
 import { AdminButton } from "@/components/common/admin-button";
 import DirectorForm from "./director-form";
+import { logError } from "@/utils/fetch";
 
 type TableProps = {
   relativePath?: string;
@@ -34,7 +35,8 @@ const DirectorTable = ({
     undefined,
   );
 
-  const { data = defaultDirectors } = useGetItems<Director>(relativePath);
+  const { data = defaultDirectors, refetch } =
+    useGetItems<Director>(relativePath);
   const { mutateAsync: deleteAsync, reset } = useDeleteItem(
     relativePath,
     false,
@@ -82,6 +84,11 @@ const DirectorTable = ({
     [actionsConfig],
   );
 
+  useEffect(() => {
+    if (!data.length) return;
+    setFilteredItems(data);
+  }, [data]);
+
   const toggleForm = useCallback(() => {
     setShowForm((prev) => !prev);
   }, []);
@@ -96,6 +103,7 @@ const DirectorTable = ({
     setSelectedItem(undefined);
     setIsFormDisabled(false);
     setShowForm(false);
+    refetch().catch(logError);
   }, []);
 
   return (

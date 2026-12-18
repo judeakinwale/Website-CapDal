@@ -36,6 +36,11 @@ const DashboardClient = () => {
     },
     { label: "Nav Link", path: "/nav-link", data: useGetItems("/nav-link") },
     {
+      label: "Footer Link",
+      path: "/footer-link",
+      data: useGetItems("/footer-link"),
+    },
+    {
       label: "Social Link",
       path: "/social-link",
       data: useGetItems("/social-link"),

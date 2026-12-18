@@ -117,7 +117,7 @@ export const updateItem = async (
   relativeUrl: string,
   formData: any,
   id?: id | false,
-  method: RequestInit["method"] = "PUT",
+  method: RequestInit["method"] = "PATCH",
 ) => {
   const idSection = handleId(id);
   const url = `${BASE_URL}${relativeUrl}${idSection}`;

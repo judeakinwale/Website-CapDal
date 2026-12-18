@@ -2,6 +2,7 @@ import CertificateTable from "./certificate-table";
 import CollaboratorTable from "./collaborator-table";
 import ContactInfoTable from "./contact-info-table";
 import DirectorTable from "./director-table";
+import FooterLinkTable from "./footer-link-table";
 import IdentityTable from "./identity-table";
 import InquiryTable from "./inquiry-table";
 import NavLinkTable from "./nav-link-table";
@@ -36,6 +37,7 @@ export const cmsMapping: CMSMapping = {
   "news-tag": <NewsTagTable relativePath={"/news-tag"} />, // newsTag
   "news-category": <NewsCategoryTable relativePath={"/news-category"} />, // newsCategory
   "nav-link": <NavLinkTable relativePath={"/nav-link"} />, // navLink
+  "footer-link": <FooterLinkTable relativePath={"/footer-link"} />, // footerLink
   "social-link": <SocialLinkTable relativePath={"/social-link"} />, // socialLink
   stat: <StatTable relativePath={"/stat"} />,
   inquiry: <InquiryTable relativePath={"/inquiry"} />,

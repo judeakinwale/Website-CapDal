@@ -16,7 +16,7 @@ export const adminColumns = [
 ];
 
 export const titleColumns = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeTextColumn("Title", "title"),
   makeDateColumn("Created", "createdAt"),
 ];
@@ -34,7 +34,7 @@ export const newsColumns = [
 ];
 
 export const userColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeImageColumn("Image", "imageUrl"),
   makeTextColumn("Name", "name"),
   makeTextColumn("Email", "email"),
@@ -49,7 +49,7 @@ export const userColumns: TableColumn[] = [
 ];
 
 export const certificateColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeTextColumn("Title", "title"),
   makeImageColumn("Certificate", "value"),
   makeTextColumn("Order", "order"),
@@ -58,7 +58,7 @@ export const certificateColumns: TableColumn[] = [
 ];
 
 export const collaboratorColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeBooleanColumn("Is Core", "isCore", booleanIcons),
   makeTextColumn("Title", "title"),
   makeImageColumn("Image", "image"),
@@ -70,7 +70,7 @@ export const collaboratorColumns: TableColumn[] = [
 ];
 
 export const identityColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeTextColumn("Title", "title"),
   makeTextColumn("Type", "type"),
   makeTextColumn("Icon", "icon"),
@@ -81,7 +81,7 @@ export const identityColumns: TableColumn[] = [
 ];
 
 export const timelineColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeTextColumn("Title", "title"),
   makeTextColumn("Year", "year"),
   makeTextColumn("Icon", "icon"),
@@ -92,7 +92,7 @@ export const timelineColumns: TableColumn[] = [
 ];
 
 export const projectCategoryColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeTextColumn("Title", "title"),
   // makeTextColumn("Value", "value"),
   makeTextColumn("Order", "order"),
@@ -101,7 +101,7 @@ export const projectCategoryColumns: TableColumn[] = [
 ];
 
 export const projectColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeBooleanColumn("Featured", "isFeatured", booleanIcons),
   makeTextColumn("Title", "title"),
   makeTextColumn("Category", "category"),
@@ -120,7 +120,7 @@ export const projectColumns: TableColumn[] = [
 ];
 
 export const sectionColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeTextColumn("Section", "section"),
   makeTextColumn("Title", "title"),
   makeTextColumn("Sub Title", "subTitle"),
@@ -137,7 +137,7 @@ export const sectionColumns: TableColumn[] = [
 ];
 
 export const newsTagColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeTextColumn("Title", "title"),
   // makeTextColumn("Value", "value"),
   makeTextColumn("Order", "order"),
@@ -146,7 +146,7 @@ export const newsTagColumns: TableColumn[] = [
 ];
 
 export const newsCategoryColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeTextColumn("Title", "title"),
   // makeTextColumn("Value", "value"),
   makeTextColumn("Order", "order"),
@@ -155,7 +155,24 @@ export const newsCategoryColumns: TableColumn[] = [
 ];
 
 export const navLinkColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
+  makeTextColumn("Title", "title"),
+  makeTextColumn("Href", "href"),
+  makeTextColumn("Description", "description"),
+  makeTextColumn("Display", "contentDisplay"),
+  makeTextColumn("Order", "order"),
+  {
+    title: "Sub Links",
+    field: "subLinks",
+    render: (rowData) =>
+      String(Array.isArray(rowData?.subLinks) ? rowData.subLinks.length : 0),
+  },
+  makeDateColumn("Created", "createdAt"),
+  makeDateColumn("Updated", "updatedAt"),
+];
+
+export const footerLinkColumns: TableColumn[] = [
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeTextColumn("Title", "title"),
   makeTextColumn("Href", "href"),
   makeTextColumn("Description", "description"),
@@ -172,7 +189,7 @@ export const navLinkColumns: TableColumn[] = [
 ];
 
 export const socialLinkColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeTextColumn("Title", "title"),
   makeTextColumn("Href", "href", 50, true),
   makeTextColumn("Order", "order"),
@@ -181,7 +198,7 @@ export const socialLinkColumns: TableColumn[] = [
 ];
 
 export const statColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeTextColumn("Title", "title"),
   makeTextColumn("Value", "value"),
   makeTextColumn("Section", "section"),
@@ -191,7 +208,7 @@ export const statColumns: TableColumn[] = [
 ];
 
 export const inquiryColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeTextColumn("Name", "name"),
   makeTextColumn("Email", "email"),
   makeTextColumn("Phone", "phone"),
@@ -202,7 +219,7 @@ export const inquiryColumns: TableColumn[] = [
 ];
 
 export const serviceColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeBooleanColumn("Is Core", "isCore", booleanIcons),
   makeTextColumn("Title", "title"),
   makeTextColumn("Sub Title", "subTitle"),
@@ -220,7 +237,7 @@ export const serviceColumns: TableColumn[] = [
 ];
 
 export const contactInfoColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeTextColumn("Title", "title"),
   makeTextColumn("Type", "type"),
   makeTextColumn("Order", "order"),
@@ -229,7 +246,7 @@ export const contactInfoColumns: TableColumn[] = [
 ];
 
 export const directorColumns: TableColumn[] = [
-  makeBooleanColumn("Is Active", "isActive", booleanIcons),
+  makeBooleanColumn("Is Draft", "IsActive", booleanIcons, true),
   makeImageColumn("Image", "image"),
   makeTextColumn("Name", "name"),
   makeTextColumn("Title", "title"),

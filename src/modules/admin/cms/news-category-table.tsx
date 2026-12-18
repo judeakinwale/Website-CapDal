@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Filter from "@/components/sp/shared/Filter";
 import CustomTable, {
   CustomTableProps,
@@ -15,6 +15,7 @@ import { newsCategoryColumns } from "./columns";
 import CustomSheet from "@/components/common/custom-sheet";
 import { AdminButton } from "@/components/common/admin-button";
 import NewsCategoryForm from "./news-category-form";
+import { logError } from "@/utils/fetch";
 
 type TableProps = {
   relativePath?: string;
@@ -34,7 +35,7 @@ const NewsCategoryTable = ({
     undefined,
   );
 
-  const { data = defaultNewsCategories } =
+  const { data = defaultNewsCategories, refetch } =
     useGetItems<NewsCategory>(relativePath);
   const { mutateAsync: deleteAsync, reset } = useDeleteItem(
     relativePath,
@@ -83,6 +84,11 @@ const NewsCategoryTable = ({
     [actionsConfig],
   );
 
+  useEffect(() => {
+    if (!data.length) return;
+    setFilteredItems(data);
+  }, [data]);
+
   const toggleForm = useCallback(() => {
     setShowForm((prev) => !prev);
   }, []);
@@ -97,6 +103,7 @@ const NewsCategoryTable = ({
     setSelectedItem(undefined);
     setIsFormDisabled(false);
     setShowForm(false);
+    refetch().catch(logError);
   }, []);
 
   return (

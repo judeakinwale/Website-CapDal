@@ -119,7 +119,7 @@ const CollaboratorsClient = () => {
             </h2>
             <p className="text-lg max-w-2xl">{scs?.content}</p>
 
-            <SiteButton variant="slide" href={scs?.links?.[0]?.url!}>
+            <SiteButton variant="slide" href={scs?.links?.[0]?.url || "#"}>
               {scs?.links?.[0]?.title}
             </SiteButton>
           </div>

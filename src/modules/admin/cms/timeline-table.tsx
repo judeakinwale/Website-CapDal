@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Filter from "@/components/sp/shared/Filter";
 import CustomTable, {
   CustomTableProps,
@@ -15,6 +15,7 @@ import { timelineColumns } from "./columns";
 import CustomSheet from "@/components/common/custom-sheet";
 import { AdminButton } from "@/components/common/admin-button";
 import TimelineForm from "./timeline-form";
+import { logError } from "@/utils/fetch";
 
 type TableProps = {
   relativePath?: string;
@@ -34,7 +35,8 @@ const TimelineTable = ({
     undefined,
   );
 
-  const { data = defaultTimelines } = useGetItems<Timeline>(relativePath);
+  const { data = defaultTimelines, refetch } =
+    useGetItems<Timeline>(relativePath);
   const { mutateAsync: deleteAsync, reset } = useDeleteItem(
     relativePath,
     false,
@@ -82,6 +84,11 @@ const TimelineTable = ({
     [actionsConfig],
   );
 
+  useEffect(() => {
+    if (!data.length) return;
+    setFilteredItems(data);
+  }, [data]);
+
   const toggleForm = useCallback(() => {
     setShowForm((prev) => !prev);
   }, []);
@@ -96,6 +103,7 @@ const TimelineTable = ({
     setSelectedItem(undefined);
     setIsFormDisabled(false);
     setShowForm(false);
+    refetch().catch(logError);
   }, []);
 
   return (

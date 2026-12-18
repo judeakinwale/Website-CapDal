@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Filter from "@/components/sp/shared/Filter";
 import CustomTable, {
   CustomTableProps,
@@ -14,6 +14,7 @@ import { inquiryColumns } from "./columns";
 import CustomSheet from "@/components/common/custom-sheet";
 import { AdminButton } from "@/components/common/admin-button";
 import InquiryForm from "./inquiry-form";
+import { logError } from "@/utils/fetch";
 
 type TableProps = {
   relativePath?: string;
@@ -33,7 +34,7 @@ const InquiryTable = ({
     undefined,
   );
 
-  const { data = [] } = useGetItems<Inquiry>(relativePath);
+  const { data = [], refetch } = useGetItems<Inquiry>(relativePath);
   const { mutateAsync: deleteAsync, reset } = useDeleteItem(
     relativePath,
     false,
@@ -81,6 +82,11 @@ const InquiryTable = ({
     [actionsConfig],
   );
 
+  useEffect(() => {
+    if (!data.length) return;
+    setFilteredItems(data);
+  }, [data]);
+
   const toggleForm = useCallback(() => {
     setShowForm((prev) => !prev);
   }, []);
@@ -95,6 +101,7 @@ const InquiryTable = ({
     setSelectedItem(undefined);
     setIsFormDisabled(false);
     setShowForm(false);
+    refetch().catch(logError);
   }, []);
 
   return (

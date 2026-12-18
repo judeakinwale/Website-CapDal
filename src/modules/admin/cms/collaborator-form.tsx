@@ -63,7 +63,7 @@ const CollaboratorForm = ({
   const { mutateAsync: createAsync } = useCreateItem(relativePath, false);
   const { mutateAsync: updateAsync } = useUpdateItem(
     relativePath,
-    false,
+    undefined,
     false,
   );
 
@@ -84,7 +84,8 @@ const CollaboratorForm = ({
       : "Confirm saving draft";
 
     const saveDataToDB = async () => {
-      const res = await (isEdit ? updateAsync : createAsync)(data, {
+      const updatedData = { ...data, id: existingData?.id };
+      const res = await (isEdit ? updateAsync : createAsync)(updatedData, {
         onSuccess: () => {
           onSuccess?.();
         },

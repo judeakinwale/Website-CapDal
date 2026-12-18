@@ -2,9 +2,9 @@ import { Certificate } from "@/types/certificate";
 import { ContactInfo, ContactInfoType } from "@/types/contact";
 import { DefaultItem, DefaultLinkItem } from "@/types/default";
 import { Director } from "@/types/director";
-import { NavLink, SocialLink } from "@/types/links";
+import { FooterLink, NavLink, SocialLink } from "@/types/links";
 import { Identity, IdentityType } from "@/types/identity";
-import { News, NewsCategory } from "@/types/news";
+import { News, NewsCategory, NewsTag } from "@/types/news";
 import { Project, ProjectCategory } from "@/types/project";
 import { Section, SiteSections } from "@/types/section";
 import { Service } from "@/types/service";
@@ -15,7 +15,7 @@ import { LOGO_URL } from "@/constants/assets";
 import { currentWebsiteProjects } from "./projects";
 import { Collaborator } from "@/types/collaborator";
 
-export const defaultNavLinks: NavLink[] = [
+export const defaultNavLinks: NavLink[] = [] || [
   { title: "Home", href: "/", order: 1 },
   { title: "About Us", href: "/about", order: 1 },
   { title: "Services", href: "/services", order: 1 },
@@ -48,7 +48,7 @@ export const defaultNavLinks: NavLink[] = [
   },
 ];
 
-export const defaultFooterNavLinks: NavLink[] = [
+export const defaultFooterLinks: FooterLink[] = [] || [
   { title: "About Us", href: "/about", order: 1 },
   { title: "Services", href: "/services", order: 1 },
   { title: "Projects", href: "/projects", order: 1 },
@@ -58,7 +58,7 @@ export const defaultFooterNavLinks: NavLink[] = [
   { title: "Contact Us", href: "/contact", order: 1 },
 ];
 
-export const defaultProjectCategories: ProjectCategory[] = [
+export const defaultProjectCategories: ProjectCategory[] = [] || [
   { title: "Infrastructure" },
   { title: "Residential" },
   { title: "Commercial" },
@@ -67,7 +67,7 @@ export const defaultProjectCategories: ProjectCategory[] = [
   { title: "On Going" },
 ];
 
-export const defaultNewsCategories: NewsCategory[] = [
+export const defaultNewsCategories: NewsCategory[] = [] || [
   { title: "Projects" },
   { title: "Awards" },
   { title: "Sustainability" },
@@ -75,7 +75,13 @@ export const defaultNewsCategories: NewsCategory[] = [
   { title: "Innovation" },
 ];
 
-export const defaultSocialLinks: SocialLink[] = [
+export const defaultNewsTags: NewsTag[] = [] || [
+  { title: "Corporate" },
+  { title: "Engineering" },
+  { title: "Awards" },
+];
+
+export const defaultSocialLinks: SocialLink[] = [] || [
   { title: "FaGlobeAfrica", href: "https://www.capdal.com" },
   {
     title: "FaLinkedin",
@@ -84,7 +90,7 @@ export const defaultSocialLinks: SocialLink[] = [
   { title: "FaInstagram", href: "https://www.instagram.com/cappaanddalberto/" },
 ];
 
-export const defaultContactInfo: ContactInfo[] = [
+export const defaultContactInfo: ContactInfo[] = [] || [
   { type: ContactInfoType.ADDRESS, title: "72 Campbell Street, Lagos Island" },
   { type: ContactInfoType.PHONE, title: "+234 (0)902 322 0000" },
   { type: ContactInfoType.EMAIL, title: "capdal@capdal.com" }, // info@capdal.com
@@ -95,7 +101,7 @@ export const defaultContactInfo: ContactInfo[] = [
   { type: ContactInfoType.CAREER_EMAIL, title: "careers@capdal.com" },
 ];
 
-export const defaultNews: News[] = [
+export const defaultNews: News[] = [] || [
   {
     id: "news-001",
     title:
@@ -129,7 +135,7 @@ export const defaultNews: News[] = [
 ];
 
 // TODO: update this with the content from the current site
-export const defaultProjects: Project[] = [
+export const defaultProjects: Project[] = [] || [
   ...currentWebsiteProjects,
   // {
   //   images: [{ url: "/images/hero-dover-towers-3.jpg" }],
@@ -246,7 +252,7 @@ export const defaultProjects: Project[] = [
   // },
 ];
 
-// export const defaultCoreServices: Service[] = [
+// export const defaultCoreServices: Service[] = [] || [
 //   {
 //     title: "Civil Engineering",
 //     images: [{ url: "/images/bld-national-theatre.jpg" }],
@@ -300,7 +306,7 @@ export const defaultProjects: Project[] = [
 //   },
 // ];
 
-export const defaultServices: Service[] = [
+export const defaultServices: Service[] = [] || [
   // ...defaultCoreServices,
   // {
   //   title: "Civil Engineering",
@@ -475,7 +481,7 @@ export const defaultServices: Service[] = [
   },
 ];
 
-export const defaultCollaborators: Collaborator[] = [
+export const defaultCollaborators: Collaborator[] = [] || [
   {
     title: "ALUMETAL Ag",
     image: "/images/clb-logo1.jpg",
@@ -561,7 +567,7 @@ export const defaultCollaborators: Collaborator[] = [
 ];
 
 // TODO: update these with the correct data
-export const defaultStats: Stat[] = [
+export const defaultStats: Stat[] = [] || [
   { title: "Years of Excellence", value: "90+", section: StatSection.GENERAL },
   { title: "Active Staff", value: "12k+", section: StatSection.CAREERS },
   { title: "Projects Delivered", value: "500+", section: StatSection.GENERAL },
@@ -573,7 +579,7 @@ export const defaultStats: Stat[] = [
 ];
 
 // TODO; WORK ON THESE
-export const defaultSections: Section[] = [
+export const defaultSections: Section[] = [] || [
   {
     title: "",
     section: SiteSections.HEADER,
@@ -954,7 +960,7 @@ export const defaultSections: Section[] = [
   },
 ];
 
-export const defaultCertificates: Certificate[] = [
+export const defaultCertificates: Certificate[] = [] || [
   {
     title: "ISO 9001:2015 Certified",
     value: "/images/cert-iso-9001-2015.jpg",
@@ -969,7 +975,7 @@ export const defaultCertificates: Certificate[] = [
   },
 ];
 
-export const defaultDirectors: Director[] = [
+export const defaultDirectors: Director[] = [] || [
   {
     name: "Franco Gianotti",
     title: "Chairman",
@@ -1052,7 +1058,7 @@ export const defaultDirectors: Director[] = [
   },
 ];
 
-export const defaultIdentity: Identity[] = [
+export const defaultIdentity: Identity[] = [] || [
   {
     title: "Mission",
     type: IdentityType.MISSION,
@@ -1076,7 +1082,7 @@ export const defaultIdentity: Identity[] = [
   },
 ];
 
-export const defaultTimelines: Timeline[] = [
+export const defaultTimelines: Timeline[] = [] || [
   {
     title: "The Inception",
     year: "1932",
@@ -1115,7 +1121,7 @@ export const defaultTimelines: Timeline[] = [
 ];
 
 // ----- for later
-export const defaultRoleDivisions: RoleDivision[] = [
+export const defaultRoleDivisions: RoleDivision[] = [] || [
   { title: "Engineering" },
   { title: "Project Management" },
   { title: "Skilled Trades" },
@@ -1123,7 +1129,7 @@ export const defaultRoleDivisions: RoleDivision[] = [
   { title: "Division" },
 ];
 
-export const defaultRoles: Role[] = [
+export const defaultRoles: Role[] = [] || [
   {
     title: "Senior Structural Engineer",
     description:

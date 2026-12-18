@@ -21,6 +21,7 @@ export const links: AdminLinks[] = [
     icon: "BsGridFill",
   },
   { label: "Nav Link", path: "/admin/cms/nav-link", icon: "BsGridFill" },
+  { label: "Footer Link", path: "/admin/cms/footer-link", icon: "BsGridFill" },
   { label: "Social Link", path: "/admin/cms/social-link", icon: "BsGridFill" },
   {
     label: "Contact Info",

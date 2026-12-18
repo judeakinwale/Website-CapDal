@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Filter, { FilterField } from "@/components/sp/shared/Filter";
 import CustomTable, {
   CustomTableProps,
@@ -15,6 +15,7 @@ import { statColumns } from "./columns";
 import CustomSheet from "@/components/common/custom-sheet";
 import { AdminButton } from "@/components/common/admin-button";
 import StatForm from "./stat-form";
+import { logError } from "@/utils/fetch";
 import { enumToOptions } from "./cms-form-helpers";
 
 type TableProps = {
@@ -35,7 +36,7 @@ const StatTable = ({
   const [isFormDisabled, setIsFormDisabled] = useState(false);
   const [selectedItem, setSelectedItem] = useState<Stat | undefined>(undefined);
 
-  const { data = defaultStats } = useGetItems<Stat>(relativePath);
+  const { data = defaultStats, refetch } = useGetItems<Stat>(relativePath);
   const { mutateAsync: deleteAsync, reset } = useDeleteItem(
     relativePath,
     false,
@@ -96,6 +97,11 @@ const StatTable = ({
     [actionsConfig],
   );
 
+  useEffect(() => {
+    if (!data.length) return;
+    setFilteredItems(data);
+  }, [data]);
+
   const toggleForm = useCallback(() => {
     setShowForm((prev) => !prev);
   }, []);
@@ -110,6 +116,7 @@ const StatTable = ({
     setSelectedItem(undefined);
     setIsFormDisabled(false);
     setShowForm(false);
+    refetch().catch(logError);
   }, []);
 
   return (

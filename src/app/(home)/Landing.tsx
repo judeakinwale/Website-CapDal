@@ -206,7 +206,7 @@ const LandingClient = () => {
               </div>
 
               <Link
-                href={hls?.links?.[0]?.url!}
+                href={hls?.links?.[0]?.url || "#"}
                 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest hover:gap-4 hover:text-black/90 transition-all duration-300"
               >
                 {hls?.links?.[0]?.title}
@@ -286,7 +286,7 @@ const LandingClient = () => {
             <h2 className="max-w-5xl text-6xl font-bold">{hcs?.title}</h2>
             <p className="text-lg text-white/80 max-w-2xl">{hcs?.content}</p>
 
-            <SiteButton href={hcs?.links?.[0]?.url!}>
+            <SiteButton href={hcs?.links?.[0]?.url || "#"}>
               {hcs?.links?.[0]?.title}
             </SiteButton>
           </div>

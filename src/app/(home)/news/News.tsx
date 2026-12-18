@@ -34,7 +34,7 @@ const NewsClient = () => {
 
   const { data: news = defaultNews } = useGetItems<News>("/news");
   const { data: contactInfo = defaultContactInfo } =
-    useGetItems<ContactInfo>("/contact");
+    useGetItems<ContactInfo>("/contact-info");
   const { data: newsCategories = defaultNewsCategories } =
     useGetItems<NewsCategory>("/news-category");
 
@@ -214,7 +214,7 @@ const NewsClient = () => {
                         {"Phone"}
                       </div>
                       <div className="flex flex-col gap-2 text-black/80">
-                        {groupedContactInfo[ContactInfoType.MEDIA_PHONE].map(
+                        {groupedContactInfo[ContactInfoType.MEDIA_PHONE]?.map(
                           (p) => (
                             <Link
                               key={p.title}
@@ -239,7 +239,7 @@ const NewsClient = () => {
                         {"Email"}
                       </div>
                       <div className="flex flex-col gap-2 text-black/80">
-                        {groupedContactInfo[ContactInfoType.MEDIA_EMAIL].map(
+                        {groupedContactInfo[ContactInfoType.MEDIA_EMAIL]?.map(
                           (e) => (
                             <Link
                               key={e.title}

@@ -135,7 +135,7 @@
 //                             className="border-none"
 //                           >
 //                             <Link
-//                               href={c.url!}
+//                               href={c.url || "#"}
 //                               className="flex items-center justify-center p-2 text-white hover:bg-white/5 border-none"
 //                             >
 //                               {c.title}
@@ -321,7 +321,7 @@
 //                               }}
 //                             >
 //                               <Link
-//                                 href={c.url!}
+//                                 href={c.url || "#"}
 //                                 className="flex items-center justify-center p-2 text-white hover:bg-white/5 border-none"
 //                               >
 //                                 {c.title}
