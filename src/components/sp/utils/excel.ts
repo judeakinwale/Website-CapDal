@@ -93,7 +93,7 @@ const createWorksheet = (
 ): XLSX.WorkSheet => {
   const headers = config.map((column) => column.label);
 
-  const rows = data.map((item) =>
+  const rows = data.map((item: any) =>
     config.map((column) => formatCellValue(item[column.key], column.type)),
   );
 

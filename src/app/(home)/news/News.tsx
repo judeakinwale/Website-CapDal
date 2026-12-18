@@ -141,19 +141,22 @@ const NewsClient = () => {
               </div>
 
               <div className="flex justify-center items-center gap-4 px-4 py-1 overflow-x-auto">
-                {categories.map((c) => (
-                  <span
-                    key={c}
-                    onClick={() => setselectedCategory(c?.toLowerCase())}
-                    className={cn(
-                      "shrink-0 p-1 text-black/80 text-sm font-semibold border-b-2 border-transparent cursor-pointer hover:text-primary/80 transition-all duration-300",
-                      c?.toLowerCase() === selectedCategory &&
-                        "text-primary border-primary",
-                    )}
-                  >
-                    {c}
-                  </span>
-                ))}
+                {categories.map(
+                  (c) =>
+                    !!c && (
+                      <span
+                        key={c}
+                        onClick={() => setselectedCategory(c.toLowerCase())}
+                        className={cn(
+                          "shrink-0 p-1 text-black/80 text-sm font-semibold border-b-2 border-transparent cursor-pointer hover:text-primary/80 transition-all duration-300",
+                          c?.toLowerCase() === selectedCategory &&
+                            "text-primary border-primary",
+                        )}
+                      >
+                        {c}
+                      </span>
+                    ),
+                )}
               </div>
             </div>
             {!!categoryNews?.length && (

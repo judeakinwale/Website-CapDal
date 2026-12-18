@@ -75,7 +75,7 @@ const ContactClient = () => {
     {} as Record<ContactInfoType, ContactInfo[]>,
   );
 
-  const mainAddress = groupedContactInfo["address"]?.[0]?.title;
+  const mainAddress = groupedContactInfo[ContactInfoType.ADDRESS]?.[0]?.title;
 
   const contactHeadquartersSection =
     sections.find((s) => s.section === SiteSections.CONTACT_HEADQUARTERS) ||
@@ -294,7 +294,7 @@ const ContactClient = () => {
                         href={s.href}
                         className="w-10 h-10 shrink-0 flex justify-center items-center rounded-full border border-white/20 hover:bg-primary/90 hover:text-white transition-all"
                       >
-                        <Icon name={s.title} />
+                        <Icon name={s.title || "FaGrid"} />
                       </Link>
                     ))}
                   </div>
