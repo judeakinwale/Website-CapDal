@@ -108,17 +108,20 @@ const SideNav = () => {
           <h3 className="text-xl font-bold text-secondary-alt">Admin</h3>
         </div>
 
-        <div className="w-3/4 h-full">
+        <div className="w-3/4 h-fit min-h-full flex flex-col justify-between gap-16">
           <nav className="flex flex-col gap-2">
             {links.map((link) => {
               return <AdminNavItem key={link.path} {...link} />;
             })}
           </nav>
+          <div className="w-full py-4">
+            <AdminNavItem {...logoutLink} onClick={logout} />
+          </div>
         </div>
 
-        <div className="w-3/4 py-4">
+        {/* <div className="w-3/4 py-4">
           <AdminNavItem {...logoutLink} onClick={logout} />
-        </div>
+        </div> */}
       </div>
     </div>
   );

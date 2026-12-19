@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-query";
 import { RequestInit } from "next/dist/server/web/spec-extension/request";
 import { tryStringify } from "@/utils/json";
+import { getJsonHeaders } from "@/utils";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3001"; // /api/v1
@@ -64,7 +65,8 @@ export const getItems = async (relativeUrl: string) => {
   const url = `${BASE_URL}${relativeUrl}`;
   const response = await fetch(url, {
     method: "GET",
-    credentials: "include",
+    // credentials: "include",
+    headers: getJsonHeaders(),
   });
   const data = await getValidAPIResponse(response);
   return data?.data || data?.results || data?.referrals;
@@ -82,7 +84,8 @@ export const getItemsWithQuery = async (
   }
   const response = await fetch(url.toString(), {
     method: "GET",
-    credentials: "include",
+    // credentials: "include",
+    headers: getJsonHeaders(),
   });
 
   const data = await getValidAPIResponse(response);
@@ -94,7 +97,8 @@ export const getItem = async (relativeUrl: string, id?: id | false) => {
   const url = `${BASE_URL}${relativeUrl}${idSection}`;
   const response = await fetch(url, {
     method: "GET",
-    credentials: "include",
+    // credentials: "include",
+    headers: getJsonHeaders(),
   });
   const data = await getValidAPIResponse(response);
   return data?.data || data?.results || data;
@@ -105,10 +109,11 @@ export const createItem = async (relativeUrl: string, formData: any) => {
   const response = await fetch(url, {
     method: "POST",
     body: tryStringify(formData),
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    // credentials: "include",
+    headers: getJsonHeaders(),
+    // headers: {
+    //   "Content-Type": "application/json",
+    // },
   });
   const data = await getValidAPIResponse(response);
   return data?.data || data?.results;
@@ -126,10 +131,11 @@ export const updateItem = async (
   const response = await fetch(url, {
     method: method,
     body: tryStringify(formData),
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    // credentials: "include",
+    headers: getJsonHeaders(),
+    // headers: {
+    //   "Content-Type": "application/json",
+    // },
   });
   const data = await getValidAPIResponse(response);
   return data?.data || data?.results;
@@ -140,10 +146,11 @@ export const deleteItem = async (relativeUrl: string, id?: id | false) => {
   const url = `${BASE_URL}${relativeUrl}${idSection}`;
   const response = await fetch(url, {
     method: "DELETE",
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    // credentials: "include",
+    headers: getJsonHeaders(),
+    // headers: {
+    //   "Content-Type": "application/json",
+    // },
   });
   const data = await getValidAPIResponse(response);
   return data;
@@ -160,10 +167,11 @@ export const getMutationResult = async (
   const response = await fetch(url, {
     method: method,
     body: tryStringify(payload),
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    // credentials: "include",
+    headers: getJsonHeaders(),
+    // headers: {
+    //   "Content-Type": "application/json",
+    // },
   });
   const data = await getValidAPIResponse(response);
   return data?.data || data?.results || data;

@@ -68,21 +68,31 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         // document.cookie = `access_token=${data.token}; path=/; SameSite=Lax; Secure; max-age=${expiresIn}`;
         document.cookie = `access_token=${data.token}; path=/; SameSite=Lax; max-age=${expiresIn}`;
 
-        router.push(DEFAULT_AUTHENTICATED_ROUTE);
         successAlert("Login successful! Redirecting...");
+        router.push(DEFAULT_AUTHENTICATED_ROUTE);
 
         storage?.setItem("token", data.token);
+
+        // setIsAuthenticated(true);
+        // const cleanedUser = { ...data };
+        // delete (cleanedUser as Partial<LoginResponse>).token;
+        // delete cleanedUser.tokenExpiresAt;
+        // delete cleanedUser.password;
+        // setUser(cleanedUser);
+
+        refetch().then(({ data }) => {
+          if (data) {
+            setIsAuthenticated(true);
+            setUser(data);
+            // if (!isAuthenticated) setIsAuthenticated(true);
+            // if (data.id && user?.id !== data.id) setUser(data);
+            storage?.setItem("user", tryStringify(data)!);
+          }
+        });
       },
       onError: (error: Error) => {
         errorAlert(error.message || "Login failed. Please try again.");
       },
-    });
-    refetch().then(({ data }) => {
-      if (data) {
-        setIsAuthenticated(true);
-        setUser(data);
-        storage?.setItem("user", tryStringify(data)!);
-      }
     });
   };
 
@@ -101,20 +111,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         successAlert("Login successful! Redirecting...");
 
         storage?.setItem("token", data.token);
+
+        refetch().then(({ data }) => {
+          if (data) {
+            setIsAuthenticated(true);
+            setUser(data);
+            storage?.setItem("user", tryStringify(data)!);
+          }
+        });
       },
       onError: (error: Error) => {
         errorAlert(error.message || "Login failed. Please try again.");
       },
     });
-    refetch().then(({ data }) => {
-      if (data) {
-        setIsAuthenticated(true);
-        setUser(data);
-        storage?.setItem("user", tryStringify(data)!);
-      }
-    });
   };
 
+  // TODO: simplify this and the useEffect
   const logout = () => {
     setIsAuthenticated(false);
     setUser(undefined);
@@ -128,14 +140,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   useEffect(() => {
-    if (!me && !isFetching) {
+    // if (isFetching) return;
+    if (user && isFetching) {
+      // if (me && isFetching) {
+      setIsAuthenticated(true);
+      return;
+    }
+
+    if (!me && !user && !isFetching) {
       setIsAuthenticated(false);
       return;
     }
 
+    if (!user && !isAuthenticated && !isFetching) {
+      setIsAuthenticated(false);
+      return;
+    }
+
+    if (isFetching) return;
+
     if (user && user.id !== me.id) setUser(me);
     if (!isAuthenticated) setIsAuthenticated(true);
-  }, [me, isFetching]);
+  }, [me, user, isFetching]);
+
+  console.log({ isAuthenticated, me, user, isFetching });
 
   return (
     <AuthContext.Provider
