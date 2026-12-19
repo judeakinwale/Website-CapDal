@@ -75,11 +75,11 @@ const ProjectsClient = () => {
     showAll || groupedProjects[selectedCategory]?.length <= defaultProjectCount;
 
   const projectsProjectsSection =
-    sections.find((s) => s.section === SiteSections.PROJECTS_PROJECTS) ||
+    sections?.find((s) => s.section === SiteSections.PROJECTS_PROJECTS) ||
     ({} as Section);
 
   const projectsHeroSection =
-    sections.find((s) => s.section === SiteSections.PROJECTS_HERO) ||
+    sections?.find((s) => s.section === SiteSections.PROJECTS_HERO) ||
     ({} as Section);
 
   const [pps, phs] = [projectsProjectsSection, projectsHeroSection];

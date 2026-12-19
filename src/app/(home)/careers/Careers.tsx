@@ -89,23 +89,23 @@ const CareersClient = () => {
     (groupedRoles[selectedDivision]?.length || 0) <= defaultRoleCount;
 
   const careerCultureSection =
-    sections.find((s) => s.section === SiteSections.CAREER_CULTURE) ||
+    sections?.find((s) => s.section === SiteSections.CAREER_CULTURE) ||
     ({} as Section);
 
   const careerCultureQuoteSection =
-    sections.find((s) => s.section === SiteSections.CAREER_CULTURE_QUOTE) ||
+    sections?.find((s) => s.section === SiteSections.CAREER_CULTURE_QUOTE) ||
     ({} as Section);
 
   const careerRolesSection =
-    sections.find((s) => s.section === SiteSections.CAREER_ROLES) ||
+    sections?.find((s) => s.section === SiteSections.CAREER_ROLES) ||
     ({} as Section);
 
   const careerCtaSection =
-    sections.find((s) => s.section === SiteSections.CAREER_CTA) ||
+    sections?.find((s) => s.section === SiteSections.CAREER_CTA) ||
     ({} as Section);
 
   const careerHeroSection =
-    sections.find((s) => s.section === SiteSections.CAREER_HERO) ||
+    sections?.find((s) => s.section === SiteSections.CAREER_HERO) ||
     ({} as Section);
 
   const [ccls, ccqs, crs, ccs, chs] = [

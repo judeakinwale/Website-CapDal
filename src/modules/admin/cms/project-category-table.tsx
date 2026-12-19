@@ -85,7 +85,7 @@ const ProjectCategoryTable = ({
   );
 
   useEffect(() => {
-    if (!data.length) return;
+    if (!data?.length) return;
     setFilteredItems(data);
   }, [data]);
 

@@ -68,7 +68,7 @@ const NewsClient = () => {
   const hideShowAllBtn =
     showAll || (groupedNews[selectedCategory]?.length || 0) <= defaultNewsCount;
 
-  const groupedContactInfo = contactInfo.reduce(
+  const groupedContactInfo = contactInfo?.reduce(
     (prev: Record<ContactInfoType, ContactInfo[]>, curr: ContactInfo) => {
       prev[curr.type] = prev[curr.type] || [];
       prev[curr.type].push(curr);
@@ -78,19 +78,19 @@ const NewsClient = () => {
   );
 
   const newsNewsletterSection =
-    sections.find((s) => s.section === SiteSections.NEWS_NEWSLETTER) ||
+    sections?.find((s) => s.section === SiteSections.NEWS_NEWSLETTER) ||
     ({} as Section);
 
   const newsMediaSection =
-    sections.find((s) => s.section === SiteSections.NEWS_MEDIA) ||
+    sections?.find((s) => s.section === SiteSections.NEWS_MEDIA) ||
     ({} as Section);
 
   const newsNewsection =
-    sections.find((s) => s.section === SiteSections.NEWS_NEWS) ||
+    sections?.find((s) => s.section === SiteSections.NEWS_NEWS) ||
     ({} as Section);
 
   const newsHeroSection =
-    sections.find((s) => s.section === SiteSections.NEWS_HERO) ||
+    sections?.find((s) => s.section === SiteSections.NEWS_HERO) ||
     ({} as Section);
 
   const [nnls, nms, nns, nhs] = [

@@ -107,18 +107,36 @@ const NavLinkItem: React.FC<NavLinkItemProps> = ({
   return (
     <NavigationMenuItem className={cn(containerClassName)}>
       <NavigationMenuLink
-        // asChild
-        className={cn(
-          navigationMenuTriggerStyle(),
-          "text-white/80 text-sm font-bold border-b-2 border-transparent uppercase hover:bg-white/5 transition-all",
-          isActive && "text-white border-white",
-          hoverClassNames,
-          className,
-        )}
-        href={href as string}
+        // // asChild
+        // // href={href as string}
+        // className={cn("bg-inherit hover:bg-inherit")}
+        render={
+          <Link
+            className={cn(
+              navigationMenuTriggerStyle(),
+              "text-white/80 text-sm font-bold border-b-2 border-transparent uppercase hover:bg-white/5 transition-all",
+              isActive && "text-white border-white",
+              hoverClassNames,
+              className,
+            )}
+            href={href!}
+          />
+        }
+        closeOnClick
       >
+        {/* {title} */}
+        {/* <Link
+          className={cn(
+            navigationMenuTriggerStyle(),
+            "text-white/80 text-sm font-bold border-b-2 border-transparent uppercase hover:bg-white/5 transition-all",
+            isActive && "text-white border-white",
+            hoverClassNames,
+            className,
+          )}
+          href={href!}
+        > */}
         {title}
-        {/* <Link href={href!}>{title}</Link> */}
+        {/* </Link> */}
       </NavigationMenuLink>
     </NavigationMenuItem>
   );
@@ -137,10 +155,10 @@ const Header = () => {
   const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
 
   const headerSection =
-    sections.find((s) => s.section === SiteSections.HEADER) || ({} as Section);
+    sections?.find((s) => s.section === SiteSections.HEADER) || ({} as Section);
 
   const headerContactSection =
-    sections.find((s) => s.section === SiteSections.HEADER_CONTACT) ||
+    sections?.find((s) => s.section === SiteSections.HEADER_CONTACT) ||
     ({} as Section);
 
   const [hs, hcs] = [headerSection, headerContactSection];

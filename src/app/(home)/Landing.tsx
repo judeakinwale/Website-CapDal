@@ -33,7 +33,7 @@ const LandingClient = () => {
   const { data: stats = defaultStats } = useGetItems<Stat>("/stat");
   const { data: sections = defaultSections } = useGetItems<Section>("/section");
 
-  const relevantStats = stats.filter(
+  const relevantStats = stats?.filter(
     (s) =>
       s.section === StatSection.HOME ||
       s.section === StatSection.GENERAL ||
@@ -44,27 +44,27 @@ const LandingClient = () => {
   const featuredProjects = projects?.filter((p) => p.isFeatured).slice(0, 4);
 
   const whoWeAreSection =
-    sections.find((s) => s.section === SiteSections.WHO_WE_ARE) ||
+    sections?.find((s) => s.section === SiteSections.WHO_WE_ARE) ||
     ({} as Section);
 
   const homeServicesSection =
-    sections.find((s) => s.section === SiteSections.HOME_SERVICES) ||
+    sections?.find((s) => s.section === SiteSections.HOME_SERVICES) ||
     ({} as Section);
 
   const homeLandmarksSection =
-    sections.find((s) => s.section === SiteSections.HOME_LANDMARKS) ||
+    sections?.find((s) => s.section === SiteSections.HOME_LANDMARKS) ||
     ({} as Section);
 
   const homeInsightsSection =
-    sections.find((s) => s.section === SiteSections.HOME_INSIGHTS) ||
+    sections?.find((s) => s.section === SiteSections.HOME_INSIGHTS) ||
     ({} as Section);
 
   const homeCtaSection =
-    sections.find((s) => s.section === SiteSections.HOME_CTA) ||
+    sections?.find((s) => s.section === SiteSections.HOME_CTA) ||
     ({} as Section);
 
   const homeHeroSection =
-    sections.find((s) => s.section === SiteSections.HOME_HERO) ||
+    sections?.find((s) => s.section === SiteSections.HOME_HERO) ||
     ({} as Section);
 
   const [wwas, hhs, hss, hls, his, hcs] = [
@@ -75,6 +75,14 @@ const LandingClient = () => {
     homeInsightsSection,
     homeCtaSection,
   ];
+
+  console.log({
+    news,
+    projects,
+    services,
+    stats,
+    sections,
+  });
 
   return (
     <div className="">

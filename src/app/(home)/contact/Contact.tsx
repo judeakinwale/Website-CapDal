@@ -66,7 +66,7 @@ const ContactClient = () => {
     },
   });
 
-  const groupedContactInfo = contactInfo.reduce(
+  const groupedContactInfo = contactInfo?.reduce(
     (prev: Record<ContactInfoType, ContactInfo[]>, curr: ContactInfo) => {
       prev[curr.type] = prev[curr.type] || [];
       prev[curr.type].push(curr);
@@ -78,15 +78,15 @@ const ContactClient = () => {
   const mainAddress = groupedContactInfo[ContactInfoType.ADDRESS]?.[0]?.title;
 
   const contactHeadquartersSection =
-    sections.find((s) => s.section === SiteSections.CONTACT_HEADQUARTERS) ||
+    sections?.find((s) => s.section === SiteSections.CONTACT_HEADQUARTERS) ||
     ({} as Section);
 
   const contactFormSection =
-    sections.find((s) => s.section === SiteSections.CONTACT_FORM) ||
+    sections?.find((s) => s.section === SiteSections.CONTACT_FORM) ||
     ({} as Section);
 
   const contactHeroSection =
-    sections.find((s) => s.section === SiteSections.CONTACT_HERO) ||
+    sections?.find((s) => s.section === SiteSections.CONTACT_HERO) ||
     ({} as Section);
 
   const [chqs, cfs, chs] = [
@@ -218,7 +218,7 @@ const ContactClient = () => {
                           {"Address"}
                         </div>
                         <div className="flex flex-col gap-2 text-white/80">
-                          {groupedContactInfo.Address?.map((a) => (
+                          {groupedContactInfo?.Address?.map((a) => (
                             <Link
                               key={a.title}
                               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.title)}`}
@@ -241,7 +241,7 @@ const ContactClient = () => {
                           {"Phone"}
                         </div>
                         <div className="flex flex-col gap-2 text-white/80">
-                          {groupedContactInfo.Phone?.map((p) => (
+                          {groupedContactInfo?.Phone?.map((p) => (
                             <Link
                               key={p.title}
                               href={`tel:${p.title}`}
@@ -264,7 +264,7 @@ const ContactClient = () => {
                           {"Email"}
                         </div>
                         <div className="flex flex-col gap-2 text-white/80">
-                          {groupedContactInfo.Email?.map((e) => (
+                          {groupedContactInfo?.Email?.map((e) => (
                             <Link
                               key={e.title}
                               href={`mailto:${e.title}`}

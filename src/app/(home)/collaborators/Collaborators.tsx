@@ -25,11 +25,11 @@ const CollaboratorsClient = () => {
   const allCollaborators = collaborators?.filter((s) => !s.isCore || s.isCore);
 
   const collaboratorsCtaSection =
-    sections.find((s) => s.section === SiteSections.COLLABORATORS_CTA) ||
+    sections?.find((s) => s.section === SiteSections.COLLABORATORS_CTA) ||
     ({} as Section);
 
   const collaboratorsHeroSection =
-    sections.find((s) => s.section === SiteSections.COLLABORATORS_HERO) ||
+    sections?.find((s) => s.section === SiteSections.COLLABORATORS_HERO) ||
     ({} as Section);
 
   const [scs, shs] = [collaboratorsCtaSection, collaboratorsHeroSection];

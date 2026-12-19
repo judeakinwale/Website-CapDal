@@ -5,6 +5,7 @@ import {
   useMutation,
   useQuery,
   useQueryClient,
+  UseQueryOptions,
 } from "@tanstack/react-query";
 import { RequestInit } from "next/dist/server/web/spec-extension/request";
 import { tryStringify } from "@/utils/json";
@@ -171,14 +172,13 @@ export const getMutationResult = async (
 export const useGetItems = <T>(
   relativeUrl: string,
   placeholder?: T[],
-  args?:
-    | false
-    | Partial<DefinedInitialDataOptions<T[], Error, T[], readonly unknown[]>>,
+  args?: false | Partial<UseQueryOptions<T[], Error, T[], readonly unknown[]>>,
+  // | Partial<DefinedInitialDataOptions<T[], Error, T[], readonly unknown[]>>,
 ) => {
-  args = handleQueryArgs<T[]>(args);
+  // args = handleQueryArgs<T[]>(args);
 
   return useQuery<T[]>({
-    placeholderData: placeholder,
+    placeholderData: (previous) => (previous?.length ? previous : placeholder),
     queryFn: async () => await getItems(relativeUrl),
     queryKey: [relativeUrl],
     ...args,

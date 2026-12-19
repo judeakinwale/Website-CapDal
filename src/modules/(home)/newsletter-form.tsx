@@ -37,11 +37,11 @@ const NewsletterForm: React.FC<NewsletterFormProps> = ({
   const { data: sections = defaultSections } = useGetItems<Section>("/section");
 
   const newsNewsletterSection =
-    sections.find((s) => s.section === SiteSections.NEWS_NEWSLETTER) ||
+    sections?.find((s) => s.section === SiteSections.NEWS_NEWSLETTER) ||
     ({} as Section);
 
   const footerNewsletterSection =
-    sections.find((s) => s.section === SiteSections.FOOTER_NEWSLETTER) ||
+    sections?.find((s) => s.section === SiteSections.FOOTER_NEWSLETTER) ||
     ({} as Section);
 
   const [fns, nns] = [footerNewsletterSection, newsNewsletterSection];

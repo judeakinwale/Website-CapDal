@@ -74,7 +74,7 @@ const Footer = () => {
   const { data: certificates = defaultCertificates } =
     useGetItems<Certificate>("/certificate");
 
-  const groupedContactInfo = contactInfo.reduce(
+  const groupedContactInfo = contactInfo?.reduce(
     (prev: Record<ContactInfoType, ContactInfo[]>, curr: ContactInfo) => {
       prev[curr.type] = prev[curr.type] || [];
       prev[curr.type].push(curr);
@@ -86,10 +86,10 @@ const Footer = () => {
   console.log({ groupedContactInfo });
 
   const footerSection =
-    sections.find((s) => s.section === SiteSections.FOOTER) || ({} as Section);
+    sections?.find((s) => s.section === SiteSections.FOOTER) || ({} as Section);
 
   const footerNewsletterSection =
-    sections.find((s) => s.section === SiteSections.FOOTER_NEWSLETTER) ||
+    sections?.find((s) => s.section === SiteSections.FOOTER_NEWSLETTER) ||
     ({} as Section);
 
   const [fs, fnls] = [footerSection, footerNewsletterSection];
@@ -188,7 +188,7 @@ const Footer = () => {
             <FooterSectionHeader title="Contact" />
             <ul className="flex flex-col gap-2">
               <li>
-                {groupedContactInfo.Address?.map((a) => (
+                {groupedContactInfo?.Address?.map((a) => (
                   <Link
                     key={a.title}
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.title)}`}
@@ -199,7 +199,7 @@ const Footer = () => {
                 ))}
               </li>
               <li>
-                {groupedContactInfo.Phone?.map((p) => (
+                {groupedContactInfo?.Phone?.map((p) => (
                   <Link
                     key={p.title}
                     href={`tel:${p.title}`}
@@ -210,7 +210,7 @@ const Footer = () => {
                 ))}
               </li>
               <li>
-                {groupedContactInfo.Email?.map((e) => (
+                {groupedContactInfo?.Email?.map((e) => (
                   <Link
                     key={e.title}
                     href={`mailto:${e.title}`}

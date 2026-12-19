@@ -23,11 +23,11 @@ const ServicesClient = () => {
   const allServices = services?.filter((s) => !s.isCore || s.isCore);
 
   const servicesCtaSection =
-    sections.find((s) => s.section === SiteSections.SERVICES_CTA) ||
+    sections?.find((s) => s.section === SiteSections.SERVICES_CTA) ||
     ({} as Section);
 
   const servicesHeroSection =
-    sections.find((s) => s.section === SiteSections.SERVICES_HERO) ||
+    sections?.find((s) => s.section === SiteSections.SERVICES_HERO) ||
     ({} as Section);
 
   const [scs, shs] = [servicesCtaSection, servicesHeroSection];

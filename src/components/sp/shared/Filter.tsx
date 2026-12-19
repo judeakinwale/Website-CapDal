@@ -36,7 +36,7 @@ const filterListItems = <
   filter: TableFilter,
   sampleItem?: Partial<T>,
 ): T[] => {
-  if (!items.length) return [];
+  if (!items?.length) return [];
 
   const filterEntries = Object.entries(filter).filter(([_, value]) =>
     isValidFilterValue(value),
@@ -289,10 +289,10 @@ const Filter = <T extends Partial<DefaultItem>>({
   }, [items, filter, sampleItem]);
 
   useEffect(() => {
-    if (!filtered.length && !items.length) return;
+    if (!filtered.length && !items?.length) return;
 
     setFilteredItems(filtered);
-  }, [filtered.length, items.length, setFilteredItems]);
+  }, [filtered.length, items?.length, setFilteredItems]);
 
   // const filteredJson = tryStringify(filtered, ""); // * alternate dep for filtered.length if the contents of filtered changes often without the length changing
 
