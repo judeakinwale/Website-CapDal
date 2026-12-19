@@ -60,8 +60,7 @@ export const defaultFooterLinks: FooterLink[] = [];
 //   { title: "Contact Us", href: "/contact", order: 1 },
 // ];
 
-export const defaultProjectCategories: ProjectCategory[] | undefined =
-  undefined; // = [];
+export const defaultProjectCategories: ProjectCategory[] = [];
 // || [
 //   { title: "Infrastructure" },
 //   { title: "Residential" },
