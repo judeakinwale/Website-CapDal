@@ -36,7 +36,7 @@ const ContactClient = () => {
   const { data: sections = defaultSections } = useGetItems<Section>("/section");
 
   const { data: socialLinks = defaultSocialLinks } =
-    useGetItems<DefaultLinkItem>("/social");
+    useGetItems<DefaultLinkItem>("/social-link");
   const { data: contactInfo = defaultContactInfo } =
     useGetItems<ContactInfo>("/contact-info");
 

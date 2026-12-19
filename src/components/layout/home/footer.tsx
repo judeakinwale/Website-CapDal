@@ -68,7 +68,7 @@ const Footer = () => {
   const { data: footerNavLinks = defaultFooterLinks } =
     useGetItems<FooterLink>("/footer-link");
   const { data: socialLinks = defaultSocialLinks } =
-    useGetItems<DefaultLinkItem>("/social");
+    useGetItems<DefaultLinkItem>("/social-link");
   const { data: contactInfo = defaultContactInfo } =
     useGetItems<ContactInfo>("/contact-info");
   const { data: certificates = defaultCertificates } =
