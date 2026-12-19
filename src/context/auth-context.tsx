@@ -163,8 +163,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     if (!isAuthenticated) setIsAuthenticated(true);
   }, [me, user, isFetching]);
 
-  console.log({ isAuthenticated, me, user, isFetching });
-
   return (
     <AuthContext.Provider
       value={{
