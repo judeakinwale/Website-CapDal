@@ -24,8 +24,9 @@ const DashboardCard: React.FC<DashboardCardProps> = ({
   return (
     <div
       className={cn(
-        "group w-full min-w-[25%] min-h-20 flex flex-col justify-center gap-4 p-4 border rounded-none shadow-sm",
+        "group w-full flex flex-col justify-center gap-4 p-4 border rounded-none shadow-sm",
         "hover:shadow-md hover:-translate-y-0.5 transition-all duration-300",
+        "min-w-[25%] min-h-20 ",
         isActive && "border-primary bg-primary/10",
       )}
       onClick={onclick}

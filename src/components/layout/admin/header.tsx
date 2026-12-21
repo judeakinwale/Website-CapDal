@@ -17,7 +17,7 @@ const Header = ({ title, description }: HeaderProps) => {
 
   return (
     <div className="w-full min-h-10 flex items-center justify-between bg-white py-4 px-8 border-b border-s border-secondary-alt/10  ">
-      <h3 className="text-lg font-semibold text-secondary-alt">
+      <h3 className="px-8 lg:px-0 text-lg font-semibold text-secondary-alt">
         {title || relatedPage?.label || "..."}
       </h3>
       <div className="flex items-center gap-4 text-secondary-alt/75 text-sm">

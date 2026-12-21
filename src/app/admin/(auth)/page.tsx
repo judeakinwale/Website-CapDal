@@ -18,9 +18,9 @@ const Login = () => {
       </div>
 
       {/* login form */}
-      <div className="absolute top-0 right-0 w-1/2 h-full flex flex-col items-center justify-center bg-linear-to-r from-secondary-alt/0 via-secondary-alt/30 to-secondary-alt/70">
+      <div className="absolute top-0 right-0 w-full lg:w-1/2 h-full flex flex-col items-center justify-center bg-linear-to-r from-secondary-alt/0 via-secondary-alt/30 to-secondary-alt/70">
         <div
-          className="w-1/2 max-h-5/6 flex flex-col gap-4 bg-white p-8 rounded-none border overflow-y-auto"
+          className="w-11/12 xs:w-5/6 md:w-2/3 xl:w-1/2 max-h-5/6 flex flex-col gap-4 bg-white p-8 rounded-none border overflow-y-auto"
           onWheel={(e) => e.stopPropagation()}
           onTouchMove={(e) => e.stopPropagation()}
         >
