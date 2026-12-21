@@ -1,10 +1,10 @@
 import { DefaultItem } from "./default";
 
 export enum StatSection {
-  HOME = "home",
-  PROJECTS = "projects",
-  CAREERS = "careers",
-  GENERAL = "general",
+  HOME = "Home",
+  PROJECTS = "Projects",
+  CAREERS = "Careers",
+  GENERAL = "General",
 }
 
 export interface Stat extends DefaultItem {

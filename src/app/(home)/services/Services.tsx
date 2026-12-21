@@ -23,11 +23,11 @@ const ServicesClient = () => {
   const allServices = services?.filter((s) => !s.isCore || s.isCore);
 
   const servicesCtaSection =
-    sections.find((s) => s.section === SiteSections.SERVICES_CTA) ||
+    sections?.find((s) => s.section === SiteSections.SERVICES_CTA) ||
     ({} as Section);
 
   const servicesHeroSection =
-    sections.find((s) => s.section === SiteSections.SERVICES_HERO) ||
+    sections?.find((s) => s.section === SiteSections.SERVICES_HERO) ||
     ({} as Section);
 
   const [scs, shs] = [servicesCtaSection, servicesHeroSection];
@@ -107,7 +107,7 @@ const ServicesClient = () => {
             </h2>
             <p className="text-lg max-w-2xl">{scs?.content}</p>
 
-            <SiteButton variant="slide" href={scs?.links?.[0]?.url!}>
+            <SiteButton variant="slide" href={scs?.links?.[0]?.url || "#"}>
               {scs?.links?.[0]?.title}
             </SiteButton>
           </div>

@@ -7,7 +7,7 @@ import { z } from "zod";
 
 import { useCreateItem, useGetItems } from "@/hooks";
 import { Button } from "@/components/ui/button";
-import { InputField } from "@/components/ui/form-fields";
+import { InputField } from "@/components/form/form-fields";
 import { useAuth } from "@/context/auth-context";
 import { successAlert } from "@/utils";
 import { SiteButton } from "@/components/common/site-button";
@@ -37,11 +37,11 @@ const NewsletterForm: React.FC<NewsletterFormProps> = ({
   const { data: sections = defaultSections } = useGetItems<Section>("/section");
 
   const newsNewsletterSection =
-    sections.find((s) => s.section === SiteSections.NEWS_NEWSLETTER) ||
+    sections?.find((s) => s.section === SiteSections.NEWS_NEWSLETTER) ||
     ({} as Section);
 
   const footerNewsletterSection =
-    sections.find((s) => s.section === SiteSections.FOOTER_NEWSLETTER) ||
+    sections?.find((s) => s.section === SiteSections.FOOTER_NEWSLETTER) ||
     ({} as Section);
 
   const [fns, nns] = [footerNewsletterSection, newsNewsletterSection];

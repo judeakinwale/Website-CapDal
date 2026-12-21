@@ -1,27 +1,42 @@
-"use client"
+"use client";
 
-import { Controller, type Control, type FieldPath, type FieldValues } from "react-hook-form"
+import {
+  Controller,
+  type Control,
+  type FieldPath,
+  type FieldValues,
+} from "react-hook-form";
 
-import { Field, FieldContent, FieldDescription, FieldError, FieldLabel, FieldSet, FieldLegend } from "@/components/ui/field"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+  FieldSet,
+  FieldLegend,
+} from "@/components/ui/field";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { BaseFieldProps } from "../types/field.type";
 
 type RadioOption = {
-  value: string
-  label: string
-  description?: string
-  disabled?: boolean
-}
+  value: string;
+  label: string;
+  description?: string;
+  disabled?: boolean;
+};
 
-type RadioFieldProps<TFieldValues extends FieldValues> = {
-  control: Control<TFieldValues>
-  name: FieldPath<TFieldValues>
-  options: RadioOption[]
-  label?: string
-  description?: string
-  required?: boolean
-  disabled?: boolean
-  className?: string
-}
+export type RadioFieldProps<TFieldValues extends FieldValues> =
+  BaseFieldProps<TFieldValues> & {
+    // control: Control<TFieldValues>;
+    // name: FieldPath<TFieldValues>;
+    options: RadioOption[];
+    // label?: string;
+    // description?: string;
+    // required?: boolean;
+    // disabled?: boolean;
+    // className?: string;
+  };
 
 function RadioField<TFieldValues extends FieldValues>({
   control,
@@ -73,7 +88,7 @@ function RadioField<TFieldValues extends FieldValues>({
         </FieldSet>
       )}
     />
-  )
+  );
 }
 
-export { RadioField, type RadioOption }
+export { RadioField, type RadioOption };

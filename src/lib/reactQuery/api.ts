@@ -5,12 +5,14 @@ import {
   useMutation,
   useQuery,
   useQueryClient,
+  UseQueryOptions,
 } from "@tanstack/react-query";
 import { RequestInit } from "next/dist/server/web/spec-extension/request";
 import { tryStringify } from "@/utils/json";
+import { getJsonHeaders } from "@/utils";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3001";
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3001"; // /api/v1
 
 // no initial fetch or refetch without explicit refetch
 export const noUpdateQueryArgs: Partial<
@@ -63,7 +65,8 @@ export const getItems = async (relativeUrl: string) => {
   const url = `${BASE_URL}${relativeUrl}`;
   const response = await fetch(url, {
     method: "GET",
-    credentials: "include",
+    // credentials: "include",
+    headers: getJsonHeaders(),
   });
   const data = await getValidAPIResponse(response);
   return data?.data || data?.results || data?.referrals;
@@ -81,7 +84,8 @@ export const getItemsWithQuery = async (
   }
   const response = await fetch(url.toString(), {
     method: "GET",
-    credentials: "include",
+    // credentials: "include",
+    headers: getJsonHeaders(),
   });
 
   const data = await getValidAPIResponse(response);
@@ -93,7 +97,8 @@ export const getItem = async (relativeUrl: string, id?: id | false) => {
   const url = `${BASE_URL}${relativeUrl}${idSection}`;
   const response = await fetch(url, {
     method: "GET",
-    credentials: "include",
+    // credentials: "include",
+    headers: getJsonHeaders(),
   });
   const data = await getValidAPIResponse(response);
   return data?.data || data?.results || data;
@@ -104,10 +109,11 @@ export const createItem = async (relativeUrl: string, formData: any) => {
   const response = await fetch(url, {
     method: "POST",
     body: tryStringify(formData),
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    // credentials: "include",
+    headers: getJsonHeaders(),
+    // headers: {
+    //   "Content-Type": "application/json",
+    // },
   });
   const data = await getValidAPIResponse(response);
   return data?.data || data?.results;
@@ -117,7 +123,7 @@ export const updateItem = async (
   relativeUrl: string,
   formData: any,
   id?: id | false,
-  method: RequestInit["method"] = "PUT",
+  method: RequestInit["method"] = "PATCH",
 ) => {
   const idSection = handleId(id);
   const url = `${BASE_URL}${relativeUrl}${idSection}`;
@@ -125,10 +131,11 @@ export const updateItem = async (
   const response = await fetch(url, {
     method: method,
     body: tryStringify(formData),
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    // credentials: "include",
+    headers: getJsonHeaders(),
+    // headers: {
+    //   "Content-Type": "application/json",
+    // },
   });
   const data = await getValidAPIResponse(response);
   return data?.data || data?.results;
@@ -139,10 +146,11 @@ export const deleteItem = async (relativeUrl: string, id?: id | false) => {
   const url = `${BASE_URL}${relativeUrl}${idSection}`;
   const response = await fetch(url, {
     method: "DELETE",
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    // credentials: "include",
+    headers: getJsonHeaders(),
+    // headers: {
+    //   "Content-Type": "application/json",
+    // },
   });
   const data = await getValidAPIResponse(response);
   return data;
@@ -159,10 +167,11 @@ export const getMutationResult = async (
   const response = await fetch(url, {
     method: method,
     body: tryStringify(payload),
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    // credentials: "include",
+    headers: getJsonHeaders(),
+    // headers: {
+    //   "Content-Type": "application/json",
+    // },
   });
   const data = await getValidAPIResponse(response);
   return data?.data || data?.results || data;
@@ -171,14 +180,13 @@ export const getMutationResult = async (
 export const useGetItems = <T>(
   relativeUrl: string,
   placeholder?: T[],
-  args?:
-    | false
-    | Partial<DefinedInitialDataOptions<T[], Error, T[], readonly unknown[]>>,
+  args?: false | Partial<UseQueryOptions<T[], Error, T[], readonly unknown[]>>,
+  // | Partial<DefinedInitialDataOptions<T[], Error, T[], readonly unknown[]>>,
 ) => {
-  args = handleQueryArgs<T[]>(args);
+  // args = handleQueryArgs<T[]>(args);
 
   return useQuery<T[]>({
-    placeholderData: placeholder,
+    placeholderData: (previous) => (previous?.length ? previous : placeholder),
     queryFn: async () => await getItems(relativeUrl),
     queryKey: [relativeUrl],
     ...args,

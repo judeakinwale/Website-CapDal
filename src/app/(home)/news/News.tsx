@@ -34,7 +34,7 @@ const NewsClient = () => {
 
   const { data: news = defaultNews } = useGetItems<News>("/news");
   const { data: contactInfo = defaultContactInfo } =
-    useGetItems<ContactInfo>("/contact");
+    useGetItems<ContactInfo>("/contact-info");
   const { data: newsCategories = defaultNewsCategories } =
     useGetItems<NewsCategory>("/news-category");
 
@@ -68,7 +68,7 @@ const NewsClient = () => {
   const hideShowAllBtn =
     showAll || (groupedNews[selectedCategory]?.length || 0) <= defaultNewsCount;
 
-  const groupedContactInfo = contactInfo.reduce(
+  const groupedContactInfo = contactInfo?.reduce(
     (prev: Record<ContactInfoType, ContactInfo[]>, curr: ContactInfo) => {
       prev[curr.type] = prev[curr.type] || [];
       prev[curr.type].push(curr);
@@ -78,19 +78,19 @@ const NewsClient = () => {
   );
 
   const newsNewsletterSection =
-    sections.find((s) => s.section === SiteSections.NEWS_NEWSLETTER) ||
+    sections?.find((s) => s.section === SiteSections.NEWS_NEWSLETTER) ||
     ({} as Section);
 
   const newsMediaSection =
-    sections.find((s) => s.section === SiteSections.NEWS_MEDIA) ||
+    sections?.find((s) => s.section === SiteSections.NEWS_MEDIA) ||
     ({} as Section);
 
   const newsNewsection =
-    sections.find((s) => s.section === SiteSections.NEWS_NEWS) ||
+    sections?.find((s) => s.section === SiteSections.NEWS_NEWS) ||
     ({} as Section);
 
   const newsHeroSection =
-    sections.find((s) => s.section === SiteSections.NEWS_HERO) ||
+    sections?.find((s) => s.section === SiteSections.NEWS_HERO) ||
     ({} as Section);
 
   const [nnls, nms, nns, nhs] = [
@@ -141,19 +141,22 @@ const NewsClient = () => {
               </div>
 
               <div className="flex justify-center items-center gap-4 px-4 py-1 overflow-x-auto">
-                {categories.map((c) => (
-                  <span
-                    key={c}
-                    onClick={() => setselectedCategory(c?.toLowerCase())}
-                    className={cn(
-                      "shrink-0 p-1 text-black/80 text-sm font-semibold border-b-2 border-transparent cursor-pointer hover:text-primary/80 transition-all duration-300",
-                      c?.toLowerCase() === selectedCategory &&
-                        "text-primary border-primary",
-                    )}
-                  >
-                    {c}
-                  </span>
-                ))}
+                {categories.map(
+                  (c) =>
+                    !!c && (
+                      <span
+                        key={c}
+                        onClick={() => setselectedCategory(c.toLowerCase())}
+                        className={cn(
+                          "shrink-0 p-1 text-black/80 text-sm font-semibold border-b-2 border-transparent cursor-pointer hover:text-primary/80 transition-all duration-300",
+                          c?.toLowerCase() === selectedCategory &&
+                            "text-primary border-primary",
+                        )}
+                      >
+                        {c}
+                      </span>
+                    ),
+                )}
               </div>
             </div>
             {!!categoryNews?.length && (
@@ -214,7 +217,7 @@ const NewsClient = () => {
                         {"Phone"}
                       </div>
                       <div className="flex flex-col gap-2 text-black/80">
-                        {groupedContactInfo[ContactInfoType.MEDIA_PHONE].map(
+                        {groupedContactInfo[ContactInfoType.MEDIA_PHONE]?.map(
                           (p) => (
                             <Link
                               key={p.title}
@@ -239,7 +242,7 @@ const NewsClient = () => {
                         {"Email"}
                       </div>
                       <div className="flex flex-col gap-2 text-black/80">
-                        {groupedContactInfo[ContactInfoType.MEDIA_EMAIL].map(
+                        {groupedContactInfo[ContactInfoType.MEDIA_EMAIL]?.map(
                           (e) => (
                             <Link
                               key={e.title}

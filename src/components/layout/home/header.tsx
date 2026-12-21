@@ -20,6 +20,7 @@ import { defaultNavLinks, defaultSections } from "@/sample-data";
 import React from "react";
 import { X, Menu } from "lucide-react";
 import { Section, SiteSections } from "@/types/section";
+import Announcement from "./announcement";
 
 interface NavLinkContentItemProps extends React.ComponentPropsWithoutRef<"li"> {
   href: string;
@@ -106,18 +107,36 @@ const NavLinkItem: React.FC<NavLinkItemProps> = ({
   return (
     <NavigationMenuItem className={cn(containerClassName)}>
       <NavigationMenuLink
-        // asChild
-        className={cn(
-          navigationMenuTriggerStyle(),
-          "text-white/80 text-sm font-bold border-b-2 border-transparent uppercase hover:bg-white/5 transition-all",
-          isActive && "text-white border-white",
-          hoverClassNames,
-          className,
-        )}
-        href={href as string}
+        // // asChild
+        // // href={href as string}
+        // className={cn("bg-inherit hover:bg-inherit")}
+        render={
+          <Link
+            className={cn(
+              navigationMenuTriggerStyle(),
+              "text-white/80 text-sm font-bold border-b-2 border-transparent uppercase hover:bg-white/5 transition-all",
+              isActive && "text-white border-white",
+              hoverClassNames,
+              className,
+            )}
+            href={href!}
+          />
+        }
+        closeOnClick
       >
+        {/* {title} */}
+        {/* <Link
+          className={cn(
+            navigationMenuTriggerStyle(),
+            "text-white/80 text-sm font-bold border-b-2 border-transparent uppercase hover:bg-white/5 transition-all",
+            isActive && "text-white border-white",
+            hoverClassNames,
+            className,
+          )}
+          href={href!}
+        > */}
         {title}
-        {/* <Link href={href!}>{title}</Link> */}
+        {/* </Link> */}
       </NavigationMenuLink>
     </NavigationMenuItem>
   );
@@ -129,17 +148,17 @@ const Header = () => {
 
   const navRef = React.useRef<HTMLDivElement | null>(null);
 
-  const { data: links = defaultNavLinks } = useGetItems<NavLink>("/navlink");
+  const { data: links = defaultNavLinks } = useGetItems<NavLink>("/nav-link");
   const { data: sections = defaultSections } = useGetItems<Section>("/section");
 
   const [hasScrolled, sethasScrolled] = React.useState(false);
   const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
 
   const headerSection =
-    sections.find((s) => s.section === SiteSections.HEADER) || ({} as Section);
+    sections?.find((s) => s.section === SiteSections.HEADER) || ({} as Section);
 
   const headerContactSection =
-    sections.find((s) => s.section === SiteSections.HEADER_CONTACT) ||
+    sections?.find((s) => s.section === SiteSections.HEADER_CONTACT) ||
     ({} as Section);
 
   const [hs, hcs] = [headerSection, headerContactSection];
@@ -179,15 +198,18 @@ const Header = () => {
               "flex cursor-pointer",
               mobileNavOpen ? "w-full justify-center" : "",
             )}
-            content={l.subLinks?.map((sl) => (
-              <NavLinkContentItem
-                key={sl.href + sl.title}
-                title={sl.title}
-                href={sl.href as string}
-              >
-                {sl.description}
-              </NavLinkContentItem>
-            ))}
+            content={
+              l.subLinks?.length &&
+              l.subLinks?.map((sl) => (
+                <NavLinkContentItem
+                  key={sl.href + sl.title}
+                  title={sl.title}
+                  href={sl.href as string}
+                >
+                  {sl.description}
+                </NavLinkContentItem>
+              ))
+            }
             contentDisplay={NavLinkContentDisplay.grid}
           />
         ))}
@@ -214,64 +236,67 @@ const Header = () => {
   }, []);
 
   return (
-    <nav
-      ref={navRef}
-      className={cn(
-        "fixed z-20 top-0 w-full backdrop-blur-md text-3xl border-b border-white/5 shadow-md",
-        hasScrolled && "bg-primary/90",
-      )}
-      id="top-nav"
-    >
-      <div className="flex justify-center">
-        <div className="w-full container flex justify-between items-center gap-8 p-4">
-          <div className="flex items-center gap-2">
-            <Link className="" href="/">
-              <Image
-                alt={hs?.images?.[0]?.description || "Cappa and D'Alberto"}
-                className="h-10 w-52 object-contain"
-                width={203}
-                height={40}
-                src={hs?.images?.[0]?.url || LOGO_URL}
-              />
-            </Link>
-          </div>
-          <div className="flex items-center gap-4">
-            <div className="hidden md:flex items-center gap-8">
-              {renderedNavMenu}
+    <>
+      <Announcement />
+      <nav
+        ref={navRef}
+        className={cn(
+          "fixed z-20 top-0 w-full backdrop-blur-md text-3xl border-b border-white/5 shadow-md",
+          hasScrolled && "bg-primary/90",
+        )}
+        id="top-nav"
+      >
+        <div className="flex justify-center">
+          <div className="w-full container flex justify-between items-center gap-8 p-4">
+            <div className="flex items-center gap-2">
+              <Link className="" href="/">
+                <Image
+                  alt={hs?.images?.[0]?.description || "Cappa and D'Alberto"}
+                  className="h-10 w-52 object-contain"
+                  width={203}
+                  height={40}
+                  src={hs?.images?.[0]?.url || LOGO_URL}
+                />
+              </Link>
             </div>
-          </div>
+            <div className="flex items-center gap-4">
+              <div className="hidden md:flex items-center gap-8">
+                {renderedNavMenu}
+              </div>
+            </div>
 
-          <div className="flex justify-center items-center gap-2">
-            <Link href="/contact" className="flex">
-              <Button
-                className={cn(
-                  "bg-white text-primary text-sm font-bold uppercase hover:bg-black hover:text-white transition-all duration-300",
-                )}
-              >
-                {hcs?.title || "Contact Us"}
-              </Button>
-            </Link>
-          </div>
+            <div className="flex justify-center items-center gap-2">
+              <Link href="/contact" className="flex">
+                <Button
+                  className={cn(
+                    "bg-white text-primary text-sm font-bold uppercase hover:bg-black hover:text-white transition-all duration-300",
+                  )}
+                >
+                  {hcs?.title || "Contact Us"}
+                </Button>
+              </Link>
+            </div>
 
-          <div
-            className="flex md:hidden p-2 text-white"
-            onClick={toggleMobileNav}
-          >
-            {mobileNavOpen ? <X /> : <Menu />}
             <div
-              className={cn(
-                mobileNavOpen
-                  ? "absolute top-18 right-0 w-full flex flex-col gap-1 bg-secondary-alt/95 p-8 border-2 border-transparent"
-                  : "hidden",
-              )}
+              className="flex md:hidden p-2 text-white"
               onClick={toggleMobileNav}
             >
-              <div className="w-full flex flex-col">{renderedNavMenu}</div>
+              {mobileNavOpen ? <X /> : <Menu />}
+              <div
+                className={cn(
+                  mobileNavOpen
+                    ? "absolute top-18 right-0 w-full flex flex-col gap-1 bg-secondary-alt/95 p-8 border-2 border-transparent"
+                    : "hidden",
+                )}
+                onClick={toggleMobileNav}
+              >
+                <div className="w-full flex flex-col">{renderedNavMenu}</div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </>
   );
 };
 

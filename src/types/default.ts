@@ -1,7 +1,7 @@
 export interface DefaultItem {
   id?: string;
 
-  title: string;
+  title?: string;
   value?: string;
 
   order?: number;
@@ -20,6 +20,11 @@ export interface DefaultSimpleLink {
   url: string;
   description?: string;
   order?: number;
+}
+
+export interface DefaultImage extends DefaultSimpleLink {
+  size?: number;
+  mimeType?: string;
 }
 
 export interface DefaultBulletPoint {
@@ -44,3 +49,18 @@ export interface DefaultConfig extends DefaultLinkItem {
   // linkText?: string;
   links?: DefaultSimpleLink[];
 }
+
+// -----
+
+export type VoidFn<T = unknown> = (args?: T) => void;
+
+export type ArrayWithLength<T = unknown, L extends number = 2> = [T, ...T[]] & {
+  length: L;
+};
+
+// for shorter position specific arrays
+export type FixedLengthArray<
+  T = unknown,
+  L extends number = 2,
+  TArr extends T[] = [],
+> = TArr["length"] extends L ? TArr : FixedLengthArray<T, L, [T, ...TArr]>;

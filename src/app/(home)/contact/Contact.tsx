@@ -1,7 +1,7 @@
 "use client";
 import Hero from "@/components/common/hero";
 import { SiteButton } from "@/components/common/site-button";
-import { InputField } from "@/components/ui/form-fields";
+import { InputField } from "@/components/form/form-fields";
 import { useCreateItem, useGetItems } from "@/lib/reactQuery/api";
 import {
   defaultContactInfo,
@@ -36,9 +36,9 @@ const ContactClient = () => {
   const { data: sections = defaultSections } = useGetItems<Section>("/section");
 
   const { data: socialLinks = defaultSocialLinks } =
-    useGetItems<DefaultLinkItem>("/social");
+    useGetItems<DefaultLinkItem>("/social-link");
   const { data: contactInfo = defaultContactInfo } =
-    useGetItems<ContactInfo>("/contact");
+    useGetItems<ContactInfo>("/contact-info");
 
   const {
     mutateAsync: createInquiry,
@@ -66,7 +66,7 @@ const ContactClient = () => {
     },
   });
 
-  const groupedContactInfo = contactInfo.reduce(
+  const groupedContactInfo = contactInfo?.reduce(
     (prev: Record<ContactInfoType, ContactInfo[]>, curr: ContactInfo) => {
       prev[curr.type] = prev[curr.type] || [];
       prev[curr.type].push(curr);
@@ -75,18 +75,18 @@ const ContactClient = () => {
     {} as Record<ContactInfoType, ContactInfo[]>,
   );
 
-  const mainAddress = groupedContactInfo["address"]?.[0]?.title;
+  const mainAddress = groupedContactInfo[ContactInfoType.ADDRESS]?.[0]?.title;
 
   const contactHeadquartersSection =
-    sections.find((s) => s.section === SiteSections.CONTACT_HEADQUARTERS) ||
+    sections?.find((s) => s.section === SiteSections.CONTACT_HEADQUARTERS) ||
     ({} as Section);
 
   const contactFormSection =
-    sections.find((s) => s.section === SiteSections.CONTACT_FORM) ||
+    sections?.find((s) => s.section === SiteSections.CONTACT_FORM) ||
     ({} as Section);
 
   const contactHeroSection =
-    sections.find((s) => s.section === SiteSections.CONTACT_HERO) ||
+    sections?.find((s) => s.section === SiteSections.CONTACT_HERO) ||
     ({} as Section);
 
   const [chqs, cfs, chs] = [
@@ -218,7 +218,7 @@ const ContactClient = () => {
                           {"Address"}
                         </div>
                         <div className="flex flex-col gap-2 text-white/80">
-                          {groupedContactInfo.address.map((a) => (
+                          {groupedContactInfo?.Address?.map((a) => (
                             <Link
                               key={a.title}
                               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.title)}`}
@@ -241,7 +241,7 @@ const ContactClient = () => {
                           {"Phone"}
                         </div>
                         <div className="flex flex-col gap-2 text-white/80">
-                          {groupedContactInfo.phone.map((p) => (
+                          {groupedContactInfo?.Phone?.map((p) => (
                             <Link
                               key={p.title}
                               href={`tel:${p.title}`}
@@ -264,7 +264,7 @@ const ContactClient = () => {
                           {"Email"}
                         </div>
                         <div className="flex flex-col gap-2 text-white/80">
-                          {groupedContactInfo.email.map((e) => (
+                          {groupedContactInfo?.Email?.map((e) => (
                             <Link
                               key={e.title}
                               href={`mailto:${e.title}`}
@@ -294,7 +294,7 @@ const ContactClient = () => {
                         href={s.href}
                         className="w-10 h-10 shrink-0 flex justify-center items-center rounded-full border border-white/20 hover:bg-primary/90 hover:text-white transition-all"
                       >
-                        <Icon name={s.title} />
+                        <Icon name={s.title || "FaGrid"} />
                       </Link>
                     ))}
                   </div>

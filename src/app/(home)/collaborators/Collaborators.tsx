@@ -25,11 +25,11 @@ const CollaboratorsClient = () => {
   const allCollaborators = collaborators?.filter((s) => !s.isCore || s.isCore);
 
   const collaboratorsCtaSection =
-    sections.find((s) => s.section === SiteSections.COLLABORATORS_CTA) ||
+    sections?.find((s) => s.section === SiteSections.COLLABORATORS_CTA) ||
     ({} as Section);
 
   const collaboratorsHeroSection =
-    sections.find((s) => s.section === SiteSections.COLLABORATORS_HERO) ||
+    sections?.find((s) => s.section === SiteSections.COLLABORATORS_HERO) ||
     ({} as Section);
 
   const [scs, shs] = [collaboratorsCtaSection, collaboratorsHeroSection];
@@ -119,7 +119,7 @@ const CollaboratorsClient = () => {
             </h2>
             <p className="text-lg max-w-2xl">{scs?.content}</p>
 
-            <SiteButton variant="slide" href={scs?.links?.[0]?.url!}>
+            <SiteButton variant="slide" href={scs?.links?.[0]?.url || "#"}>
               {scs?.links?.[0]?.title}
             </SiteButton>
           </div>

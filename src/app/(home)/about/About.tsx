@@ -37,23 +37,23 @@ const AboutClient = () => {
     useGetItems<Timeline>("/timeline");
 
   const aboutFoundersSection =
-    sections.find((s) => s.section === SiteSections.ABOUT_FOUNDERS) ||
+    sections?.find((s) => s.section === SiteSections.ABOUT_FOUNDERS) ||
     ({} as Section);
 
   const aboutTimelineSection =
-    sections.find((s) => s.section === SiteSections.ABOUT_TIMELINE) ||
+    sections?.find((s) => s.section === SiteSections.ABOUT_TIMELINE) ||
     ({} as Section);
 
   const aboutDirectorsSection =
-    sections.find((s) => s.section === SiteSections.ABOUT_DIRECTORS) ||
+    sections?.find((s) => s.section === SiteSections.ABOUT_DIRECTORS) ||
     ({} as Section);
 
   const aboutCertificatesSection =
-    sections.find((s) => s.section === SiteSections.ABOUT_CERTIFICATES) ||
+    sections?.find((s) => s.section === SiteSections.ABOUT_CERTIFICATES) ||
     ({} as Section);
 
   const aboutHeroSection =
-    sections.find((s) => s.section === SiteSections.ABOUT_HERO) ||
+    sections?.find((s) => s.section === SiteSections.ABOUT_HERO) ||
     ({} as Section);
 
   const [afs, ats, ads, acs, ahs] = [

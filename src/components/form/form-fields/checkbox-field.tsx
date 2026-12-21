@@ -16,16 +16,18 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Asterisk } from "lucide-react";
+import { BaseFieldProps } from "../types/field.type";
 
-type CheckboxFieldProps<TFieldValues extends FieldValues> = {
-  control: Control<TFieldValues>;
-  name: FieldPath<TFieldValues>;
-  label: string;
-  description?: string;
-  required?: boolean;
-  disabled?: boolean;
-  className?: string;
-};
+export type CheckboxFieldProps<TFieldValues extends FieldValues> =
+  BaseFieldProps<TFieldValues> & {
+    // control: Control<TFieldValues>;
+    // name: FieldPath<TFieldValues>;
+    label: string;
+    // description?: string;
+    // required?: boolean;
+    // disabled?: boolean;
+    // className?: string;
+  };
 
 function CheckboxField<TFieldValues extends FieldValues>({
   control,

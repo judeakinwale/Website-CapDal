@@ -38,7 +38,7 @@ const CareersClient = () => {
   const { data: sections = defaultSections } = useGetItems<Section>("/section");
   const { data: roles = defaultRoles } = useGetItems<Role>("/role");
   const { data: contactInfo = defaultContactInfo } =
-    useGetItems<ContactInfo>("/contact");
+    useGetItems<ContactInfo>("/contact-info");
   const { data: roleDivisions = defaultRoleDivisions } =
     useGetItems<RoleDivision>("/role-division");
 
@@ -89,23 +89,23 @@ const CareersClient = () => {
     (groupedRoles[selectedDivision]?.length || 0) <= defaultRoleCount;
 
   const careerCultureSection =
-    sections.find((s) => s.section === SiteSections.CAREER_CULTURE) ||
+    sections?.find((s) => s.section === SiteSections.CAREER_CULTURE) ||
     ({} as Section);
 
   const careerCultureQuoteSection =
-    sections.find((s) => s.section === SiteSections.CAREER_CULTURE_QUOTE) ||
+    sections?.find((s) => s.section === SiteSections.CAREER_CULTURE_QUOTE) ||
     ({} as Section);
 
   const careerRolesSection =
-    sections.find((s) => s.section === SiteSections.CAREER_ROLES) ||
+    sections?.find((s) => s.section === SiteSections.CAREER_ROLES) ||
     ({} as Section);
 
   const careerCtaSection =
-    sections.find((s) => s.section === SiteSections.CAREER_CTA) ||
+    sections?.find((s) => s.section === SiteSections.CAREER_CTA) ||
     ({} as Section);
 
   const careerHeroSection =
-    sections.find((s) => s.section === SiteSections.CAREER_HERO) ||
+    sections?.find((s) => s.section === SiteSections.CAREER_HERO) ||
     ({} as Section);
 
   const [ccls, ccqs, crs, ccs, chs] = [
@@ -248,20 +248,23 @@ const CareersClient = () => {
               </div>
 
               <div className="flex justify-center items-center gap-4 px-4 py-1 overflow-x-auto">
-                {divisions.map((c) => (
-                  <span
-                    key={c}
-                    onClick={() => setselectedDivision(c?.toLowerCase())}
-                    className={cn(
-                      //  first:ms-60! first:sm:ms-0! - this fixes the first item on mobile being partially hidden
-                      "shrink-0 p-1 text-white/80 text-sm font-semibold border-b-2 border-transparent cursor-pointer hover:text-primary/80 first:ms-60! first:sm:ms-0! transition-all duration-300",
-                      c?.toLowerCase() === selectedDivision &&
-                        "text-primary border-primary",
-                    )}
-                  >
-                    {c}
-                  </span>
-                ))}
+                {divisions.map(
+                  (c) =>
+                    !!c && (
+                      <span
+                        key={c}
+                        onClick={() => setselectedDivision(c.toLowerCase())}
+                        className={cn(
+                          //  first:ms-60! first:sm:ms-0! - this fixes the first item on mobile being partially hidden
+                          "shrink-0 p-1 text-white/80 text-sm font-semibold border-b-2 border-transparent cursor-pointer hover:text-primary/80 first:ms-60! first:sm:ms-0! transition-all duration-300",
+                          c?.toLowerCase() === selectedDivision &&
+                            "text-primary border-primary",
+                        )}
+                      >
+                        {c}
+                      </span>
+                    ),
+                )}
               </div>
             </div>
 
@@ -293,7 +296,7 @@ const CareersClient = () => {
 
               <SiteButton
                 variant="primary-outline"
-                href={crs?.links?.[0]?.url!}
+                href={crs?.links?.[0]?.url || "#"}
                 className="w-fit"
                 onClick={triggerRoleApplicationEmail}
               >
@@ -322,7 +325,7 @@ const CareersClient = () => {
             </h2>
             <p className="text-lg max-w-2xl">{ccs?.content}</p>
 
-            <SiteButton variant="dark" href={ccs?.links?.[0]?.url!}>
+            <SiteButton variant="dark" href={ccs?.links?.[0]?.url || "#"}>
               {ccs?.links?.[0]?.title}
             </SiteButton>
           </div>
